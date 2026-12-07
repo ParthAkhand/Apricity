@@ -41,7 +41,7 @@ export default function AdminProducts() {
     return act(() => adm("/admin/products/reorder", { method: "PUT", json: { ids } }));
   };
 
-  const field = "w-full rounded-lg border border-ink/25 bg-white px-3 py-2 text-sm";
+  const field = "w-full rounded-lg border border-ink/45 bg-white px-3 py-2 text-sm";
   const set = (k: keyof Form, v: string | boolean) => setForm((f) => (f ? { ...f, [k]: v } : f));
 
   return (
@@ -60,7 +60,7 @@ export default function AdminProducts() {
             <button className="btn btn-ghost !px-3 !py-1.5" disabled={i === 0} aria-label={`Move ${p.name} up`} onClick={() => move(i, -1)}>↑</button>
             <button className="btn btn-ghost !px-3 !py-1.5" disabled={i === items.length - 1} aria-label={`Move ${p.name} down`} onClick={() => move(i, 1)}>↓</button>
             <button className="btn btn-ghost !px-3 !py-1.5" onClick={() => { setForm(toForm(p)); setMsg(""); }}>Edit</button>
-            <button className="btn btn-ghost !px-3 !py-1.5 text-error" onClick={() => confirm(`Delete ${p.name}?`) && act(() => adm(`/admin/products/${p.id}`, { method: "DELETE" }))}>Delete</button>
+            <button className="btn btn-ghost !px-3 !py-1.5 text-red-700" onClick={() => confirm(`Delete ${p.name}?`) && act(() => adm(`/admin/products/${p.id}`, { method: "DELETE" }))}>Delete</button>
           </li>
         ))}
       </ul>

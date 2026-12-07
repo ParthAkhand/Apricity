@@ -4,7 +4,7 @@ import { MapPin, ScanFace, CalendarCheck, Users } from "lucide-react";
 export function FaceScanHero() {
   return (
     <div className="float-slow rounded-3xl border border-white/15 bg-ink-800/90 p-5 shadow-2xl" role="img" aria-label="Illustration of face attendance with location and leave records">
-      <div className="mb-3 flex justify-between text-[10px] uppercase tracking-widest text-paper/70"><span>Face attendance</span><span>Illustrative</span></div>
+      <div className="mb-3 flex justify-between text-[11px] uppercase tracking-widest text-paper/70"><span>Face attendance</span><span>Illustrative</span></div>
       <div className="grid place-items-center rounded-2xl bg-ink-700 py-8">
         <div className="relative grid h-40 w-40 place-items-center rounded-3xl border-2 border-accent/70">
           <ScanFace size={84} className="text-accent" aria-hidden />

@@ -36,7 +36,7 @@ export function StoryScroll() {
               <li key={l.t} aria-current={k === i} className={`transition-colors duration-500 md:text-ink/25 ${k === i ? "md:!text-ink" : ""}`}>
                 {l.t}
                 {/* Only the active line shows its sentence on desktop; all are shown on mobile. */}
-                <span className={`grid transition-all duration-500 md:grid-rows-[0fr] ${k === i ? "md:grid-rows-[1fr]" : ""}`}><span className="overflow-hidden"><span className="mt-2 block font-sans text-base font-normal tracking-normal text-ink/70">{l.d}</span></span></span>
+                <span className={`grid transition-[grid-template-rows] duration-500 md:grid-rows-[0fr] ${k === i ? "md:grid-rows-[1fr]" : ""}`}><span className="overflow-hidden"><span className="mt-2 block font-sans text-base font-normal tracking-normal text-ink/70">{l.d}</span></span></span>
               </li>
             ))}
           </ul>

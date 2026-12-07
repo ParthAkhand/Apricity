@@ -41,7 +41,7 @@ export default function AdminProducts() {
     return act(() => adm("/admin/products/reorder", { method: "PUT", json: { ids } }));
   };
 
-  const field = "w-full rounded-lg border border-ink/25 bg-white px-3 py-2 text-sm";
+  const field = "w-full rounded-lg border border-ink/45 bg-white px-3 py-2 text-sm";
   const set = (k: keyof Form, v: string | boolean) => setForm((f) => (f ? { ...f, [k]: v } : f));
 
   return (

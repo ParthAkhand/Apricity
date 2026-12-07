@@ -18,7 +18,7 @@ export default function Login() {
       setError(err instanceof Error ? err.message : "Login failed");
     }
   }
-  const field = "w-full rounded-lg border border-ink/25 bg-white px-3 py-2.5 text-sm";
+  const field = "w-full rounded-lg border border-ink/45 bg-white px-3 py-2.5 text-sm";
   return (
     <div className="container-x max-w-sm py-20">
       <meta name="robots" content="noindex" />

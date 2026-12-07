@@ -28,12 +28,12 @@ export function CareersForm() {
     }
   }
 
-  if (state === "done") return <p role="status" className="rounded-lg bg-accent/15 p-4 text-sm font-medium">Thank you. We have received your application.</p>;
+  if (state === "done") return <p role="status" className="rounded-stock border border-rule-2 bg-paper-200 p-6 font-medium">Thank you. We have received your application.</p>;
 
-  const field = "w-full rounded-lg border border-ink/25 bg-white px-3 py-2.5 text-sm text-ink focus:border-accent-d";
-  const label = "mb-1 block text-sm font-medium";
+  const field = "field";
+  const label = "mb-2 block text-sm font-medium";
   return (
-    <form onSubmit={onSubmit} className="grid gap-4 text-left text-ink sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="relative grid gap-6 text-left text-ink sm:grid-cols-2">
       <div><label className={label} htmlFor="c-first">First name *</label><input className={field} id="c-first" name="first" required maxLength={50} autoComplete="given-name" /></div>
       <div><label className={label} htmlFor="c-last">Last name</label><input className={field} id="c-last" name="last" maxLength={49} autoComplete="family-name" /></div>
       <div><label className={label} htmlFor="c-email">Email *</label><input className={field} id="c-email" name="email" type="email" required autoComplete="email" /></div>
@@ -41,13 +41,13 @@ export function CareersForm() {
       <div className="sm:col-span-2"><label className={label} htmlFor="c-desc">Description</label><textarea className={field} id="c-desc" name="description" rows={4} maxLength={1500} /></div>
       <div className="sm:col-span-2">
         <label className={label} htmlFor="c-resume">Upload resume *</label>
-        <input className={`${field} file:mr-3 file:rounded file:border-0 file:bg-ink file:px-3 file:py-1.5 file:text-paper`} id="c-resume" name="resume" type="file" required accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
-        <p className="mt-1 text-xs text-ink/60">PDF, Word (doc, docx), JPG or PNG. Maximum 5 MB.</p>
+        <input className={`${field} file:mr-3 file:rounded-input file:border-0 file:bg-ink file:px-3 file:py-1.5 file:text-paper`} id="c-resume" name="resume" type="file" required accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
+        <p className="mt-2 text-sm text-muted">PDF, Word (doc, docx), JPG or PNG. Maximum 5 MB.</p>
       </div>
-      <div aria-hidden="true" className="absolute left-[-9999px]"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+      <div aria-hidden="true" className="absolute left-0 top-0 h-px w-px overflow-hidden opacity-0 [clip-path:inset(50%)]"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <div className="sm:col-span-2">
         <button className="btn btn-primary" disabled={state === "sending"} type="submit">{state === "sending" ? "Sending…" : "Submit"}</button>
-        {state === "error" && <p role="alert" className="mt-3 text-sm font-medium text-red-700">{error}</p>}
+        {state === "error" && <p role="alert" className="mt-3 text-sm font-medium text-error">{error}</p>}
       </div>
     </form>
   );

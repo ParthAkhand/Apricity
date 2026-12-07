@@ -1,13 +1,23 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
+import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Toaster } from "@/components/Toaster";
 import { getProducts, getSettings } from "@/lib/api";
 
-const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+// General Sans (Fontshare, free licence), self-hosted: the one face for display and body. Geist Mono only for figures.
+const general = localFont({
+  src: [
+    { path: "./fonts/GeneralSans-400.woff2", weight: "400" },
+    { path: "./fonts/GeneralSans-500.woff2", weight: "500" },
+    { path: "./fonts/GeneralSans-600.woff2", weight: "600" },
+  ],
+  variable: "--font-general-sans",
+  display: "swap",
+});
+const mono = Geist_Mono({ subsets: ["latin"], weight: "400", variable: "--font-geist-mono", display: "swap" });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -40,9 +50,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // WebSite entity helps Google show "Apricity Digital" as the site name for brand searches.
   const siteLd = { "@context": "https://schema.org", "@type": "WebSite", name: settings.name, alternateName: "Apricity Digital India", url: SITE_URL };
   return (
-    <html lang="en"className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={`${general.variable} ${mono.variable}`}>
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-accent focus:px-3 focus:py-2">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[400] focus:rounded-stock focus:bg-ink focus:px-4 focus:py-3 focus:text-paper">
           Skip to content
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />

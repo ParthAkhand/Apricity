@@ -1,0 +1,44 @@
+/* Hallmark · stamp in globals.css (served after this file) · hero: Corridor (/), Stage (/products/matrix-track-2), Banner (/about), Banner (/contact), Banner (/careers), Banner (/services), Banner (/products), Banner (/privacy-policy), Banner (/terms-and-conditions), Banner (/support-policy) · posture: restrained · job: request a demo */
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-poster: clamp(3rem, 7vw + 0.5rem, 7.5rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* OKLCH channels, so Tailwind can add opacity (ink/60). Each --color-* below reads its channel. */
+  --c-paper: 97% 0.006 55; --c-paper-2: 94.5% 0.007 55; --c-paper-3: 91.5% 0.009 55;
+  --c-ink: 21% 0.012 38; --c-ink-2: 29% 0.013 40; --c-ink-3: 36% 0.013 42; --c-muted: 47% 0.013 45;
+  --c-rule: 87% 0.009 55; --c-rule-2: 81% 0.011 55;
+  /* The accent is the Apricity logo's amber, in place of Coral's coral. */
+  --c-accent: 79% 0.155 72; --c-accent-2: 50% 0.12 60; --c-focus: 54% 0.15 60;
+  --c-cotton: 98.8% 0.0045 80; --c-desk: 94% 0.016 70; --c-sun: 97.5% 0.03 78; --c-print: 23% 0.012 38;
+  --c-board: 22% 0.011 40; --c-board-type: 96.5% 0.006 70; --c-board-muted: 78% 0.01 60; --c-paid: 56% 0.15 58;
+  --c-error: 52% 0.19 27; --c-success: 50% 0.12 150;
+
+  --color-paper: oklch(var(--c-paper)); --color-paper-2: oklch(var(--c-paper-2)); --color-paper-3: oklch(var(--c-paper-3));
+  --color-ink: oklch(var(--c-ink)); --color-ink-2: oklch(var(--c-ink-2)); --color-muted: oklch(var(--c-muted));
+  --color-rule: oklch(var(--c-rule)); --color-rule-2: oklch(var(--c-rule-2));
+  --color-accent: oklch(var(--c-accent)); --color-accent-ink: oklch(var(--c-ink)); --color-accent-2: oklch(var(--c-accent-2)); --color-focus: oklch(var(--c-focus));
+  --color-cotton: oklch(var(--c-cotton)); --color-desk: oklch(var(--c-desk)); --color-sun: oklch(var(--c-sun)); --color-print: oklch(var(--c-print));
+  --color-board: oklch(var(--c-board)); --color-board-type: oklch(var(--c-board-type)); --color-board-muted: oklch(var(--c-board-muted)); --color-paid: oklch(var(--c-paid));
+  --color-error: oklch(var(--c-error)); --color-success: oklch(var(--c-success));
+  --color-scrim: oklch(var(--c-ink) / 0.55);
+
+  --tex-cotton: url("/cotton.svg"); --tex-desk: url("/felt.svg");
+  --shade: 32% 0.03 50; --lit: 100% 0.005 80; --deep: 7% 0.01 40;
+  --font-display: var(--font-general-sans), "General Sans", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display);
+  --font-outlier: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+  --radius-card: 8px; --radius-input: 6px; --radius-pill: 999px; --radius-stock: 8px; --radius-groove: 12px; --rule-hair: 1px;
+  --shadow-card: 0 1px 2px oklch(20% 0.01 35 / 0.05);
+  --edge-stock: inset 0 1px 0 oklch(var(--lit) / 0.9), inset 0 -1px 0 oklch(var(--shade) / 0.07), 0 0 0 0.5px oklch(var(--shade) / 0.22), 0 1px 0 oklch(var(--shade) / 0.12);
+  --cast-stock: 6px 5px 10px -6px oklch(var(--shade) / 0.3); --cast-stock-lift: 12px 10px 18px -8px oklch(var(--shade) / 0.3);
+  --cast-deep: 10px 12px 24px -10px oklch(var(--deep) / 0.6);
+  --press-groove: inset 1px 1.5px 2px oklch(var(--shade) / 0.16), inset -1px -1px 0 oklch(var(--lit) / 0.9), 0 0 0 0.5px oklch(var(--shade) / 0.2);
+  --tracking-display: -0.03em; --display-weight: 600;
+}

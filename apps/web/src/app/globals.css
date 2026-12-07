@@ -1,99 +1,98 @@
+/* Hallmark · shape: Marquee Hero (draw 07ec82) · genre: modern-minimal · theme: Coral (deal 1/3, seed software-company-municipal-commissioners-28c0·44e82421·2026-12-07·r0), accent swapped for the logo amber · redesign: full
+ * hero: Corridor (/), Stage (/products/matrix-track-2), Banner (/about), Banner (/contact), Banner (/careers), Banner (/services), Banner (/products), Banner (/privacy-policy), Banner (/terms-and-conditions), Banner (/support-policy) · nav: floating sheet (the draw's pill, squared: Coral refuses pill controls) · footer: letter close · imagery: the product built (command view, audit slip, attendance card) · signature: the sanitation audit as paperwork, Reviewed pressed into the slip in amber
+ * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · fold: pass · job: request a demo · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a company page could read as any agency; the audit slip on the desk carries the one process only this company runs */
+/* Hallmark · dismissed F4 · .btn-ghost is Coral's cotton card control, not a second fill; the ink board is the one primary */
+/* Hallmark · waive 39b · button.grid in AuditFlow holds a step title and a sentence, not a control label · the four audit steps are reading panels a visitor can also click to jump the slip */
+/* Hallmark · waive 79 · the Banner heroes on the inner pages end near 522px and the first section's head shows by 700px · a Banner posture is short on purpose so the about, contact and legal content starts on the first screen */
+/* Hallmark · dismissed 77 · every page's sections sit inside the route template's fade wrapper, so the render tier counts one child of main */
+/* Hallmark · dismissed 19 · "© 2026 by Apricity Digital. All Rights Reserved" is a kept fact the owner fixed character for character */
+/* Hallmark · dropped onClick={() => { setI(k); setAuto(false); }} · 18 names the auto-rotating audit flow it paused; with no auto-advance the step buttons now call setI(k) alone */
+/* Hallmark · dropped eyebrow labels over headings (Our products, About us, Who we serve, The 20% rule, Key modules, FAQ and kin) · 54 names them; "The problem" and "The outcome" became <dt> terms */
+@import url("./tokens.css");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Design tokens. To rebrand, change --accent, --accent-ink (AA-safe on light) and --accent-glow only. */
-:root {
-  /* RGB channels let Tailwind apply opacity modifiers (ink/30). Keep in sync with the hex tokens. */
-  --bg-dark-rgb: 10 10 10;
-  --bg-dark-elev-rgb: 18 22 26;
-  --ink-700-rgb: 27 33 39;
-  --ink-600-rgb: 43 51 59;
-  --bg-light-soft-rgb: 250 250 250;
-  --bg-light-sunk-rgb: 242 242 242;
-  --accent-rgb: 46 229 157;
-  --accent-ink-rgb: 10 122 82;
-  --bg-dark: #0a0a0a;
-  --bg-dark-elev: #12161a;
-  --ink-700: #1b2127;
-  --ink-600: #2b333b;
-  --bg-light: #ffffff;
-  --bg-light-soft: #fafafa;
-  --bg-light-sunk: #f2f2f2;
-  --accent: #2ee59d;
-  --accent-ink: #0a7a52;
-  --accent-glow: rgba(46, 229, 157, 0.35);
-  --danger: #f26b6b;
-  --radius-sheet: 40px;
-  --radius-card: 24px;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
+/* The scaffold's base rules, in Tailwind's base layer so they land after Preflight and under the utilities. */
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { @apply bg-paper font-sans text-ink antialiased; }
-  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent-d; }
-  .on-dark :focus-visible { @apply outline-accent; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  }
+  html, body { overflow-x: clip; }
+  html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); scroll-behavior: smooth; }
+  body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent-2); font-synthesis: none; }
+  ::selection { background: oklch(var(--c-accent) / 0.3); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .on-dark :focus-visible { outline-color: var(--color-accent); }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+  h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+  h1 { max-width: 20ch; font-size: var(--text-display); }
+  h2 { max-width: 30ch; font-size: var(--text-section); }
+  h3, h4 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; letter-spacing: -0.015em; }
+  p { text-wrap: pretty; }
+  img, video { max-width: 100%; height: auto; display: block; }
+  [hidden] { display: none !important; }
+  button, input, select, textarea { font: inherit; }
+  dialog::backdrop { background: var(--color-scrim); }
 }
 
 @layer components {
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 min-h-[44px]; }
-  .btn-primary { @apply bg-accent text-ink shadow-[0_0_24px_-4px_var(--accent-glow)] hover:-translate-y-0.5 hover:shadow-[0_0_32px_0_var(--accent-glow)] active:translate-y-0.5; }
-  .btn-dark { @apply bg-ink text-paper hover:bg-ink-700; }
-  .btn-ghost { @apply border border-ink/30 hover:border-ink/70; }
-  .on-dark .btn-ghost { @apply border-paper/25 bg-white/5 hover:border-accent hover:shadow-[0_0_20px_-6px_var(--accent-glow)]; }
-  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
-  .eyebrow { @apply font-display text-xs font-semibold uppercase tracking-[0.18em] text-accent-d; }
-  .on-dark .eyebrow { @apply text-accent; }
-  /* White content sheet that overlaps the dark hero. */
-  .sheet { @apply relative z-[2] -mt-12 rounded-t-sheet bg-white shadow-[0_-24px_60px_-20px_rgba(0,0,0,0.5)]; }
-  /* Dark card with a cursor-following glow (--mx/--my set by <Spot>). */
-  .spot { position: relative; overflow: hidden; }
-  .spot::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--accent-glow), transparent 60%); }
-  .spot:hover::before { opacity: 0.55; }
+  .container-x { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+  .lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
+  .fig { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; }
+  .label { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+
+  /* The hero ground: a felt desk lit from the left. */
+  .desk { background-color: var(--color-desk); background-image: radial-gradient(90% 120% at 0% 30%, var(--color-sun), transparent 62%), var(--tex-desk); }
+  /* Cotton stationery: lit edge top-left, cast falling right. */
+  .stock { background-color: var(--color-cotton); background-image: linear-gradient(100deg, var(--color-cotton), transparent 45%), var(--tex-cotton); color: var(--color-print); box-shadow: var(--edge-stock), var(--cast-stock); border-radius: var(--radius-stock); }
+  .board { background: var(--color-board); color: var(--color-board-type); }
+  .board .stock { box-shadow: var(--edge-stock), var(--cast-deep); }
+  .groove { box-shadow: var(--press-groove); border-radius: var(--radius-groove); background: var(--color-paper-2); }
+
+  /* Letterpress card controls. One filled primary (ink), the rest cotton. */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-stock); font-size: var(--text-md); font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+  .btn[aria-busy="true"] { cursor: progress; }
+  .btn-primary, .btn-dark { background: var(--color-board); color: var(--color-board-type); text-shadow: 0 -0.75px 0 var(--color-ink); box-shadow: var(--cast-stock); }
+  .btn-primary:hover, .btn-dark:hover { background: var(--color-ink-2); box-shadow: var(--cast-stock-lift); }
+  .btn-ghost { background-color: var(--color-cotton); background-image: var(--tex-cotton); color: var(--color-print); text-shadow: 0.5px 0.75px 0 var(--color-cotton); box-shadow: var(--edge-stock), var(--cast-stock); }
+  .btn-ghost:hover { box-shadow: var(--edge-stock), var(--cast-stock-lift); }
+  .on-dark .btn-primary { background-color: var(--color-cotton); background-image: var(--tex-cotton); color: var(--color-print); text-shadow: none; box-shadow: var(--edge-stock), var(--cast-deep); }
+  .on-dark .btn-primary:hover { background-color: var(--color-paper); }
+
+  /* A text link that underlines in the accent on hover. */
+  .link { text-decoration: underline; text-decoration-color: var(--color-rule-2); transition: text-decoration-color var(--dur-short) var(--ease-out); }
+  .link:hover { text-decoration-color: var(--color-accent-2); }
+
+  /* Inputs: 48px, constant 1px border, focus is an outline. */
+  .field { width: 100%; min-height: 48px; padding: var(--space-sm) var(--space-sm); border: 1px solid var(--color-muted); border-radius: var(--radius-input); background: var(--color-cotton); color: var(--color-ink); font-size: var(--text-md); }
+  .field:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; }
+  .field:disabled { opacity: 0.55; cursor: not-allowed; }
+  .field[aria-invalid="true"] { border-color: var(--color-error); }
+  textarea.field { min-height: 120px; }
+
+  /* The settled state pressed into the stock: shade on the upper-left wall of each letter, light on the lower-right. */
+  .pressed { color: var(--color-paid); font-weight: 600; text-shadow: -0.6px -0.8px 0 oklch(var(--shade) / 0.45), 0.6px 0.8px 0 oklch(var(--lit) / 0.7); }
+
+  .skeleton { border-radius: var(--radius-card); background: var(--color-paper-2); animation: skeleton-fade 1.4s var(--ease-in-out) infinite alternate; }
 }
 
-@keyframes hero-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-@keyframes hero-bar { from { width: 0; } to { width: var(--w); } }
-.hero-pulse { animation: hero-pulse 2.4s ease-in-out infinite; }
-.hero-bar { width: var(--w); animation: hero-bar 1.2s ease-out backwards; }
-
-@keyframes float-slow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-@keyframes dash-flow { to { stroke-dashoffset: -36; } }
-@keyframes step-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes skeleton-fade { to { opacity: 0.5; } }
 @keyframes scan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(var(--d, 46px)); } }
-@keyframes char-in { from { opacity: 0; filter: blur(8px); transform: translateY(12px); } to { opacity: 1; filter: none; transform: none; } }
-@keyframes pop-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes glow-drift { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(4%, 6%, 0); } }
-.float-slow { animation: float-slow 6s ease-in-out infinite; }
-.dash-flow { animation: dash-flow 2s linear infinite; }
-.step-in { animation: step-in 0.35s ease-out; }
-.scan-line { animation: scan 2.4s ease-in-out infinite; }
-.char { display: inline-block; opacity: 0; animation: char-in 0.9s var(--ease-out) forwards; animation-delay: var(--d); }
-.pop { opacity: 0; animation: pop-in 0.6s var(--ease-out) forwards; animation-delay: var(--d); }
-.doodle { stroke-dasharray: 220; stroke-dashoffset: 220; animation: draw 1.2s 1.6s var(--ease-out) forwards; }
-.glow-drift { animation: glow-drift 14s ease-in-out infinite; }
-@media (scripting: none) { .char, .pop { opacity: 1; animation: none; } .doodle { animation: none; stroke-dashoffset: 0; } }
-@keyframes marquee { to { transform: translateX(-100%); } }
-.marquee > ul { animation: marquee 40s linear infinite; }
-.marquee:hover > ul { animation-play-state: paused; }
-@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-.skeleton { border-radius: 12px; background: linear-gradient(90deg, rgba(0,0,0,.06) 25%, rgba(0,0,0,.12) 50%, rgba(0,0,0,.06) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
-.grid-bg { background-image: radial-gradient(rgba(46, 229, 157, 0.14) 1px, transparent 1px); background-size: 26px 26px; }
+@keyframes bar-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes settle { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes route-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes press-in { from { opacity: 0; transform: rotate(-6deg) scale(1.25); } to { opacity: 1; transform: rotate(-6deg) scale(1); } }
+.scan-line { animation: scan 2.4s var(--ease-in-out) 3; }
+.bar-in { transform-origin: left; animation: bar-in 0.8s var(--ease-out) backwards; }
+/* One hero settle, from a visible default: no-script and reduced motion see the end state. */
+.settle { animation: settle 0.6s var(--ease-out) backwards; animation-delay: var(--d, 0ms); }
+.route-in { animation: route-in var(--dur-short) var(--ease-out) backwards; }
+.press-in { animation: press-in var(--dur-long) var(--ease-out) backwards; }
 
-/* Hero copy scales down and fades as the sheet slides over it (scroll-driven; ignored where unsupported). */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-out { animation: hero-out linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
-    @keyframes hero-out { to { opacity: 0.25; transform: scale(0.95) translateY(-24px); } }
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
-
-/* Skip layout/paint work for below-the-fold sections until they are near the viewport. */
-main > section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: auto 700px; }
-.sheet > section { content-visibility: auto; contain-intrinsic-size: auto 700px; }

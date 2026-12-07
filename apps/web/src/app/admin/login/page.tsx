@@ -27,7 +27,7 @@ export default function Login() {
         <div><label htmlFor="email" className="mb-1 block text-sm font-medium">Email</label><input id="email" name="email" type="email" required autoComplete="username" className={field} /></div>
         <div><label htmlFor="password" className="mb-1 block text-sm font-medium">Password</label><input id="password" name="password" type="password" required autoComplete="current-password" className={field} /></div>
         <button className="btn btn-dark w-full" type="submit">Log in</button>
-        {error && <p role="alert" className="text-sm font-medium text-red-700">{error}</p>}
+        {error && <p role="alert" className="text-sm font-medium text-error">{error}</p>}
       </form>
     </div>
   );

@@ -60,7 +60,7 @@ export default function AdminProducts() {
             <button className="btn btn-ghost !px-3 !py-1.5" disabled={i === 0} aria-label={`Move ${p.name} up`} onClick={() => move(i, -1)}>↑</button>
             <button className="btn btn-ghost !px-3 !py-1.5" disabled={i === items.length - 1} aria-label={`Move ${p.name} down`} onClick={() => move(i, 1)}>↓</button>
             <button className="btn btn-ghost !px-3 !py-1.5" onClick={() => { setForm(toForm(p)); setMsg(""); }}>Edit</button>
-            <button className="btn btn-ghost !px-3 !py-1.5 text-red-700" onClick={() => confirm(`Delete ${p.name}?`) && act(() => adm(`/admin/products/${p.id}`, { method: "DELETE" }))}>Delete</button>
+            <button className="btn btn-ghost !px-3 !py-1.5 text-error" onClick={() => confirm(`Delete ${p.name}?`) && act(() => adm(`/admin/products/${p.id}`, { method: "DELETE" }))}>Delete</button>
           </li>
         ))}
       </ul>

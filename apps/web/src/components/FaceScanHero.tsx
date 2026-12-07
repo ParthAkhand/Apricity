@@ -1,25 +1,25 @@
 import { MapPin, ScanFace, CalendarCheck, Users } from "lucide-react";
 
-/** Code-built Matrix Track mock: face frame with a scan line, plus the three things it records. */
+/** Code-built Matrix Track sample on a cotton sheet: the face frame and the three things a mark records. */
 export function FaceScanHero() {
   return (
-    <div className="float-slow rounded-3xl border border-white/15 bg-ink-800/90 p-5 shadow-2xl" role="img" aria-label="Illustration of face attendance with location and leave records">
-      <div className="mb-3 flex justify-between text-[10px] uppercase tracking-widest text-paper/70"><span>Face attendance</span><span>Illustrative</span></div>
-      <div className="grid place-items-center rounded-2xl bg-ink-700 py-8">
-        <div className="relative grid h-40 w-40 place-items-center rounded-3xl border-2 border-accent/70">
-          <ScanFace size={84} className="text-accent" aria-hidden />
-          <span className="scan-line absolute left-2 right-2 top-3 h-0.5 bg-accent shadow-[0_0_14px_#2EE59D]" style={{ ["--d" as string]: "100px" }} />
-          {["left-0 top-0 border-l-4 border-t-4", "right-0 top-0 border-r-4 border-t-4", "bottom-0 left-0 border-b-4 border-l-4", "bottom-0 right-0 border-b-4 border-r-4"].map((c) => (
-            <span key={c} className={`absolute h-6 w-6 rounded-sm border-accent ${c}`} />
+    <figure className="stock p-6 sm:p-8" role="img" aria-label="Illustration of face attendance with location and leave records">
+      <figcaption className="mb-5 flex justify-between border-b border-ink/80 pb-3"><span className="text-lg font-semibold">Face attendance</span><span className="text-sm text-ink/70">Sample</span></figcaption>
+      <div className="grid place-items-center rounded-input bg-paper-200 py-10">
+        <div className="relative grid h-40 w-40 place-items-center">
+          <ScanFace size={84} strokeWidth={1.25} className="text-ink" aria-hidden />
+          <span className="scan-line absolute left-2 right-2 top-3 h-0.5 bg-accent" style={{ ["--d" as string]: "100px" }} />
+          {["left-0 top-0 border-l-2 border-t-2", "right-0 top-0 border-r-2 border-t-2", "bottom-0 left-0 border-b-2 border-l-2", "bottom-0 right-0 border-b-2 border-r-2"].map((c) => (
+            <span key={c} className={`absolute h-6 w-6 border-ink ${c}`} />
           ))}
         </div>
       </div>
-      <div className="mt-3 grid grid-cols-3 gap-2 text-center text-[11px] text-paper/85">
-        {[[MapPin, "Geotagged"], [Users, "1:N group mode"], [CalendarCheck, "Leave management"]].map(([I, l]) => {
+      <ul className="mt-5 grid grid-cols-3 border-t border-rule pt-4 text-sm">
+        {[[MapPin, "Geotagged"], [Users, "1:N group mode"], [CalendarCheck, "Leave management"]].map(([I, l], k) => {
           const Icon = I as typeof MapPin;
-          return <div key={l as string} className="rounded-lg bg-ink-700 px-1 py-2"><Icon size={16} className="mx-auto mb-1 text-accent" aria-hidden />{l as string}</div>;
+          return <li key={l as string} className={`flex flex-col gap-2 ${k > 0 ? "border-l border-rule pl-4" : ""}`}><Icon size={18} aria-hidden />{l as string}</li>;
         })}
-      </div>
-    </div>
+      </ul>
+    </figure>
   );
 }

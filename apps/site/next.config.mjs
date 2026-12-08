@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Lets `NEXT_DIST=.next-check next build` verify without clobbering a running dev server (same as apps/web).
+  distDir: process.env.NEXT_DIST || ".next",
   transpilePackages: ["@apricity/shared"],
   experimental: { inlineCss: true },
   // Old Wix URLs -> new routes, same as apps/web so the cutover keeps every inbound link working.

@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import type { Product } from "@apricity/shared";
+import { ClosingCTA } from "@/components/ClosingCTA";
 import { CommandCentre } from "@/components/CommandCentre";
 import { CountUp } from "@/components/CountUp";
 import { HeroMesh } from "@/components/HeroMesh";
@@ -9,7 +9,7 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { Magnetic } from "@/components/Magnetic";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
-import { getProducts, getSettings, isExternal, productHref, telHref } from "@/lib/api";
+import { getProducts, getSettings, isExternal, productHref } from "@/lib/api";
 
 const FLAGSHIP = "matrix-track-2";
 
@@ -46,7 +46,7 @@ export default async function Home() {
               teams, sanitation audits, and a command view for the people who run a city.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Magnetic><Link href="/contact" className="pill-primary">Request a demo</Link></Magnetic>
+              <Magnetic><Link href="/contact#lead-form" className="pill-primary">Request a demo</Link></Magnetic>
               <Magnetic><Link href="/products" className="pill-secondary">Explore products</Link></Magnetic>
             </div>
           </div>
@@ -77,7 +77,7 @@ export default async function Home() {
         <section aria-labelledby="how-h" className="container-site grid gap-12 py-18 lg:grid-cols-12 lg:py-24">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
-              <h2 id="how-h" className="display-lg max-w-[14ch]">From a photo in the field to the Commissioner&apos;s desk</h2>
+              <h2 id="how-h" className="display-lg lg:text-[3.25rem]">From a photo in the field to the Commissioner&apos;s desk</h2>
               <p className="mt-6 max-w-[44ch] text-lg text-ink-muted">
                 A field supervisor takes a geo-tagged photo, AI gives a hygiene score from 1 to 10, the Sector In-charge approves,
                 and the City Commissioner reviews.
@@ -104,7 +104,6 @@ export default async function Home() {
             </li>
           ))}
         </ul>
-        {/* Stats are the old site's figures, stored with verified: false until the Director confirms them. */}
         {settings.stats.length > 0 ? (
           <dl className="mt-16 grid grid-cols-1 gap-8 border-t border-hairline pt-12 sm:grid-cols-3">
             {settings.stats.map((s) => (
@@ -117,30 +116,7 @@ export default async function Home() {
         ) : null}
       </section>
 
-      <section aria-labelledby="cta-h" className="container-site pb-24 lg:pb-32">
-        <Reveal className="relative overflow-hidden rounded-spot border border-hairline bg-surface-1 p-8 sm:p-12 lg:p-16">
-          {/* Coral + violet light at 60% max under pure-white text (6.45:1 and up). */}
-          <span aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(60% 90% at 100% 100%, rgb(255 85 119 / 0.6), transparent 70%), radial-gradient(50% 70% at 0% 0%, rgb(106 76 245 / 0.45), transparent 70%)" }} />
-          <div className="relative grid gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <h2 id="cta-h" className="display-lg max-w-[12ch]">See it on your own data</h2>
-              <p className="subhead mt-5 max-w-[34ch]">Tell us about your organisation and we will set up a demo.</p>
-              <div className="mt-8">
-                <Magnetic>
-                  <Link href="/contact" className="pill-primary">Request a demo <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-                </Magnetic>
-              </div>
-            </div>
-            <address className="text-lg not-italic lg:col-span-5">
-              <p>{settings.address}</p>
-              <p className="mt-3 flex flex-col gap-1">
-                <a href={telHref(settings.phone)} className="num w-fit underline-offset-4 hover:underline">{settings.phone}</a>
-                <a href={`mailto:${settings.email}`} className="w-fit underline-offset-4 hover:underline">{settings.email}</a>
-              </p>
-            </address>
-          </div>
-        </Reveal>
-      </section>
+      <ClosingCTA settings={settings} />
     </>
   );
 }
@@ -156,7 +132,7 @@ function CommandBand({ product: p }: { product: Product }) {
         <p className="mt-5 max-w-[52ch] text-ink-muted">{p.summary}</p>
         <div className="mt-9 flex flex-wrap gap-3">
           <Magnetic><Link href={productHref(p)} className="pill-primary">Explore {p.name}</Link></Magnetic>
-          <Magnetic><Link href="/contact" className="pill-secondary">Request a demo</Link></Magnetic>
+          <Magnetic><Link href={`/contact?product=${p.slug}#lead-form`} className="pill-secondary">Request a demo</Link></Magnetic>
         </div>
       </Reveal>
       <Reveal className="lg:col-span-7" delay={0.1}>

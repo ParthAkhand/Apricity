@@ -7,7 +7,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } fr
 import { Menu, X } from "lucide-react";
 import { Magnetic } from "./Magnetic";
 
-// Labels match their routes (the old Wix site did not). // CONFIRM: brief says "Solutions"; the route is /services, so the label says Services.
+// Labels match their routes (the old Wix site did not).
 const nav = [
   { href: "/products", label: "Products" },
   { href: "/services", label: "Services" },
@@ -63,7 +63,7 @@ export function Header() {
             ))}
           </ul>
           <Magnetic>
-            <Link href="/contact" className="pill-primary min-h-11">Request a demo</Link>
+            <Link href="/contact#lead-form" className="pill-primary min-h-11">Request a demo</Link>
           </Magnetic>
         </nav>
         <button
@@ -98,7 +98,7 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <Link href="/contact" className="pill-primary mt-6 w-full">Request a demo</Link>
+            <Link href="/contact#lead-form" className="pill-primary mt-6 w-full">Request a demo</Link>
           </motion.nav>
         ) : null}
       </AnimatePresence>

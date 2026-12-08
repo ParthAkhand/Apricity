@@ -26,16 +26,16 @@ export function Header({ products }: { products: { slug: string; name: string }[
   }, []);
   const active = (h: string) => path === h || path.startsWith(`${h}/`);
   return (
-    <header className={`on-dark sticky top-0 z-40 border-b text-paper transition-colors duration-300 ${scrolled ? "border-white/10 bg-ink/70 backdrop-blur-xl" : "border-transparent bg-ink"}`}>
+    <header className={`on-dark sticky top-0 z-40 border-b text-paper transition-colors duration-300 ${scrolled ? "border-white/10 bg-ink/85 backdrop-blur-xl" : "border-white/5 bg-ink"}`}>
       <div className="container-x flex h-16 items-center justify-between">
         <Link href="/" aria-label="Apricity Digital home" className="flex items-center gap-2">
           <Image src="/apricity-logo.png" alt="" width={36} height={30} priority />
-          <span className="whitespace-nowrap font-display text-lg font-bold tracking-tight">Apricity Digital</span>
+          <span className="whitespace-nowrap font-display text-lg font-bold">Apricity Digital</span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} aria-current={active(n.href) ? "page" : undefined}
-              className={`relative py-1 text-sm transition-colors hover:text-accent after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform hover:after:scale-x-100 ${active(n.href) ? "text-accent after:scale-x-100" : "text-paper/80"}`}>{n.label}</Link>
+              className={`relative py-1 text-sm transition-colors hover:text-paper after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform hover:after:scale-x-100 ${active(n.href) ? "text-paper after:scale-x-100" : "text-paper/75"}`}>{n.label}</Link>
           ))}
           <DemoButton products={products} className="btn btn-primary whitespace-nowrap !py-2" />
         </nav>

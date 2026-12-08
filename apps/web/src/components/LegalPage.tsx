@@ -16,7 +16,7 @@ export async function LegalPage({ slug }: { slug: string }) {
     <>
     <PageHero eyebrow="Legal" title={p.title} />
     <div className="container-x max-w-3xl py-12">
-      <div className="space-y-4 rounded-3xl border border-ink/10 bg-white p-6 text-ink/85 sm:p-10">
+      <div className="space-y-4 rounded-xl border border-ink/10 bg-white p-6 text-ink/85 sm:p-10">
         {/* The stored text starts with its own title; the h1 above already shows it. */}
         {p.body
           .split("\n\n")

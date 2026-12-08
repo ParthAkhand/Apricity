@@ -47,11 +47,11 @@ export default async function Services() {
           {services.map(({ icon: Icon, t, d, b }, i) => (
             <li key={t}>
               <Reveal delay={(i % 2) * 120} className="h-full">
-                <div className="group h-full rounded-3xl border border-ink/10 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-xl">
+                <div className="group h-full rounded-xl border border-ink/10 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-xl">
                   <div className="flex items-center justify-between"><IconTile><Icon aria-hidden /></IconTile><span className="font-display text-3xl font-bold text-ink/10 transition group-hover:text-accent/40">0{i + 1}</span></div>
                   <h2 className="mt-4 font-display text-xl font-bold">{t}</h2>
                   <p className="mt-2 text-sm text-ink/75">{d}</p>
-                  <ul className="mt-5 grid gap-2 border-t border-ink/10 pt-4 text-sm sm:grid-cols-2">{b.map((x) => <li key={x} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-d" aria-hidden />{x}</li>)}</ul>
+                  <ul className="mt-5 grid gap-2 border-t border-ink/10 pt-4 text-sm sm:grid-cols-2">{b.map((x) => <li key={x} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent-d" aria-hidden />{x}</li>)}</ul>
                 </div>
               </Reveal>
             </li>
@@ -72,7 +72,7 @@ export default async function Services() {
             {benefits.map(({ icon: Icon, t, d }, i) => (
               <li key={t}>
                 <Reveal delay={(i % 3) * 100} className="h-full">
-                  <div className="h-full rounded-2xl bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg"><IconTile><Icon aria-hidden /></IconTile><h4 className="mt-3 font-display font-bold">{t}</h4><p className="mt-1 text-sm text-ink/70">{d}</p></div>
+                  <div className="h-full rounded-lg bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg"><IconTile><Icon aria-hidden /></IconTile><h4 className="mt-3 font-display font-bold">{t}</h4><p className="mt-1 text-sm text-ink/70">{d}</p></div>
                 </Reveal>
               </li>
             ))}

@@ -5,33 +5,36 @@
 /* Design tokens. To rebrand, change --accent, --accent-ink (AA-safe on light) and --accent-glow only. */
 :root {
   /* RGB channels let Tailwind apply opacity modifiers (ink/30). Keep in sync with the hex tokens. */
-  --bg-dark-rgb: 10 10 10;
-  --bg-dark-elev-rgb: 18 22 26;
-  --ink-700-rgb: 27 33 39;
-  --ink-600-rgb: 43 51 59;
-  --bg-light-soft-rgb: 250 250 250;
-  --bg-light-sunk-rgb: 242 242 242;
-  --accent-rgb: 46 229 157;
-  --accent-ink-rgb: 10 122 82;
-  --bg-dark: #0a0a0a;
-  --bg-dark-elev: #12161a;
-  --ink-700: #1b2127;
-  --ink-600: #2b333b;
+  --bg-dark-rgb: 14 32 51;
+  --bg-dark-elev-rgb: 21 48 74;
+  --ink-700-rgb: 29 59 88;
+  --ink-600-rgb: 42 76 110;
+  --bg-light-soft-rgb: 242 244 246;
+  --bg-light-sunk-rgb: 230 234 238;
+  --accent-rgb: 244 165 28;
+  --accent-ink-rgb: 138 83 0;
+  --bg-dark: #0e2033;
+  --bg-dark-elev: #15304a;
+  --ink-700: #1d3b58;
+  --ink-600: #2a4c6e;
   --bg-light: #ffffff;
-  --bg-light-soft: #fafafa;
-  --bg-light-sunk: #f2f2f2;
-  --accent: #2ee59d;
-  --accent-ink: #0a7a52;
-  --accent-glow: rgba(46, 229, 157, 0.35);
+  --bg-light-soft: #f2f4f6;
+  --bg-light-sunk: #e6eaee;
+  --accent: #f4a51c;
+  --accent-ink: #8a5300;
+  --accent-glow: rgba(244, 165, 28, 0.3);
   --danger: #f26b6b;
-  --radius-sheet: 40px;
-  --radius-card: 24px;
+  --radius-sheet: 12px;
+  --radius-card: 8px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html { scroll-behavior: smooth; }
   body { @apply bg-paper font-sans text-ink antialiased; }
+  /* Archivo is variable in width: a slightly wide cut reads like civic signage. */
+  .font-display { font-stretch: 112%; }
+  h1.font-display, h2.font-display { letter-spacing: -0.02em; }
   :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent-d; }
   .on-dark :focus-visible { @apply outline-accent; }
   @media (prefers-reduced-motion: reduce) {
@@ -41,16 +44,16 @@
 }
 
 @layer components {
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 min-h-[44px]; }
-  .btn-primary { @apply bg-accent text-ink shadow-[0_0_24px_-4px_var(--accent-glow)] hover:-translate-y-0.5 hover:shadow-[0_0_32px_0_var(--accent-glow)] active:translate-y-0.5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 font-display text-sm font-semibold transition duration-200 min-h-[44px] active:translate-y-px; }
+  .btn-primary { @apply bg-accent text-ink hover:bg-[#ffb93d]; }
   .btn-dark { @apply bg-ink text-paper hover:bg-ink-700; }
-  .btn-ghost { @apply border border-ink/30 hover:border-ink/70; }
-  .on-dark .btn-ghost { @apply border-paper/25 bg-white/5 hover:border-accent hover:shadow-[0_0_20px_-6px_var(--accent-glow)]; }
-  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
-  .eyebrow { @apply font-display text-xs font-semibold uppercase tracking-[0.18em] text-accent-d; }
+  .btn-ghost { @apply border border-ink/25 hover:border-ink hover:bg-ink/5; }
+  .on-dark .btn-ghost { @apply border-paper/30 hover:border-paper hover:bg-white/5; }
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  /* Section label: sentence case, small marigold tick in front. */
+  .eyebrow { @apply inline-flex items-center gap-2 font-display text-sm font-semibold text-accent-d before:h-2 before:w-2 before:bg-accent before:content-['']; }
   .on-dark .eyebrow { @apply text-accent; }
-  /* White content sheet that overlaps the dark hero. */
-  .sheet { @apply relative z-[2] -mt-12 rounded-t-sheet bg-white shadow-[0_-24px_60px_-20px_rgba(0,0,0,0.5)]; }
+    .sheet { @apply relative z-[2] bg-paper; }
   /* Dark card with a cursor-following glow (--mx/--my set by <Spot>). */
   .spot { position: relative; overflow: hidden; }
   .spot::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--accent-glow), transparent 60%); }
@@ -84,7 +87,8 @@
 .marquee:hover > ul { animation-play-state: paused; }
 @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 .skeleton { border-radius: 12px; background: linear-gradient(90deg, rgba(0,0,0,.06) 25%, rgba(0,0,0,.12) 50%, rgba(0,0,0,.06) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
-.grid-bg { background-image: radial-gradient(rgba(46, 229, 157, 0.14) 1px, transparent 1px); background-size: 26px 26px; }
+/* Survey-sheet grid: thin graticule lines, like a ward map. */
+.grid-bg { background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 48px 48px; }
 
 /* Hero copy scales down and fades as the sheet slides over it (scroll-driven; ignored where unsupported). */
 @supports (animation-timeline: scroll()) {
@@ -97,3 +101,8 @@
 /* Skip layout/paint work for below-the-fold sections until they are near the viewport. */
 main > section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: auto 700px; }
 .sheet > section { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+
+/* Hero coverage map: an asset turns marigold on the day it is checked. */
+.asset { fill: rgba(255,255,255,.2); transition: fill .4s var(--ease-out); }
+.asset.is-on { fill: var(--accent); }
+@media (scripting: none) { .asset { fill: var(--accent); } }

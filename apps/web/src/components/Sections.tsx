@@ -13,11 +13,10 @@ export function CoverageRule() {
   ];
   return (
     <section className="on-dark relative overflow-hidden bg-ink py-20 text-paper md:py-28">
-      <div className="glow-drift pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-accent/15 blur-[110px]" aria-hidden />
       <div className="container-x relative">
         <Reveal>
           <p className="eyebrow">The 20% rule</p>
-          <h2 className="mt-3 max-w-3xl font-display text-4xl font-light leading-tight tracking-[-0.03em] sm:text-6xl">Full coverage, built into the daily routine.</h2>
+          <h2 className="mt-3 max-w-3xl font-display text-4xl font-bold leading-tight sm:text-6xl">Full coverage, built into the daily routine.</h2>
           <p className="mt-5 max-w-2xl text-paper/70">
             Checking every asset every day is not practical. So Matrix Track 2.0 spreads the work: a fixed share of assets is covered each day by the field team, and a fixed share of those reports is checked by the supervisor. Over a month, that adds up to complete coverage, five times over. Here, assets means litter bins, beats and toilets.
           </p>
@@ -58,15 +57,15 @@ export function DashboardsSplit() {
           <Fragment key={c.t}>
             <Reveal delay={i * 120} className="h-full">
               <div className="h-full rounded-card border border-ink/10 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-                <span className="grid h-12 w-12 place-items-center rounded-full bg-accent text-ink"><c.icon aria-hidden /></span>
+                <span className="grid h-12 w-12 place-items-center rounded-md bg-accent text-ink"><c.icon aria-hidden /></span>
                 <h3 className="mt-5 font-display text-2xl font-semibold">{c.t}</h3>
                 <p className="mt-3 text-ink/70">{c.p}</p>
                 <ul className="mt-5 space-y-2 text-sm">
-                  {c.b.map((x) => <li key={x} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-d" aria-hidden />{x}</li>)}
+                  {c.b.map((x) => <li key={x} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent-d" aria-hidden />{x}</li>)}
                 </ul>
               </div>
             </Reveal>
-            {i === 0 && <div className="hidden items-center lg:flex" aria-hidden><span className="grid h-14 w-14 place-items-center rounded-full bg-ink text-accent"><Scale /></span></div>}
+            {i === 0 && <div className="hidden items-center lg:flex" aria-hidden><span className="grid h-14 w-14 place-items-center rounded-md bg-ink text-accent"><Scale /></span></div>}
           </Fragment>
         ))}
       </div>

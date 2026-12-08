@@ -26,17 +26,17 @@ export function AuditFlow() {
         {steps.map((s, k) => (
           <li key={s.t}>
             <button type="button" onClick={() => { setI(k); setAuto(false); }} aria-current={k === i}
-              className={`flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition ${k === i ? "border-accent bg-white shadow-lg" : "border-ink/10 bg-white/60 hover:bg-white"}`}>
+              className={`flex w-full items-center gap-4 rounded-lg border p-4 text-left transition ${k === i ? "border-accent bg-white shadow-lg" : "border-ink/10 bg-white/60 hover:bg-white"}`}>
               <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${k === i ? "bg-accent text-ink" : "bg-ink/5 text-ink/60"}`}><s.icon size={22} aria-hidden /></span>
-              <span><span className="block text-xs font-semibold uppercase tracking-widest text-accent-d">0{k + 1} · {s.who}</span><span className="font-display font-bold">{s.t}</span></span>
+              <span><span className="block text-xs font-semibold text-accent-d">0{k + 1} · {s.who}</span><span className="font-display font-bold">{s.t}</span></span>
             </button>
           </li>
         ))}
       </ol>
-      <div className="on-dark rounded-3xl bg-ink p-6 text-paper shadow-2xl" aria-live="polite">
+      <div className="on-dark rounded-xl bg-ink p-6 text-paper shadow-2xl" aria-live="polite">
         <AnimatePresence mode="wait"><motion.div key={i} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.25 }}>
-          <div className="grid h-14 w-14 place-items-center rounded-2xl bg-accent text-ink"><S.icon size={28} aria-hidden /></div>
-          <p className="mt-4 text-xs uppercase tracking-widest text-paper/70">{S.who}</p>
+          <div className="grid h-14 w-14 place-items-center rounded-lg bg-accent text-ink"><S.icon size={28} aria-hidden /></div>
+          <p className="mt-4 text-xs text-paper/70">{S.who}</p>
           <h3 className="font-display text-2xl font-bold">{S.t}</h3>
           <p className="mt-2 text-paper/75">{S.d}</p>
           <div className="mt-5 rounded-xl bg-ink-700 p-4">

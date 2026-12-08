@@ -54,17 +54,16 @@ export default async function ProductPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
       <section className="on-dark grid-bg relative overflow-hidden bg-ink text-paper">
-        <div className="glow-drift pointer-events-none absolute -left-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-accent/15 blur-[120px]" aria-hidden />
         <div className="container-x relative grid items-center gap-10 pb-28 pt-16 md:pt-24 lg:grid-cols-2">
           <div>
           <p className="eyebrow">{p.name}</p>
-          <h1 className="mt-3 max-w-3xl font-display text-4xl font-light leading-tight tracking-[-0.03em] sm:text-6xl">{c.headline || p.tagline}</h1>
+          <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold leading-tight sm:text-6xl">{c.headline || p.tagline}</h1>
           <p className="mt-5 max-w-2xl text-paper/75">{p.summary}</p>
           <div className="mt-8"><DemoButton products={opts} defaultProduct={p.slug} /></div>
           {p.metrics.length > 0 && (
             <dl className="mt-10 flex flex-wrap gap-8">
               {p.metrics.map((m) => (
-                <div key={m.label}><dd className="font-display text-3xl font-bold text-accent">{m.value}</dd><dt className="text-xs uppercase tracking-widest text-paper/70">{m.label}</dt></div>
+                <div key={m.label}><dd className="font-display text-3xl font-bold text-accent">{m.value}</dd><dt className="text-xs text-paper/70">{m.label}</dt></div>
               ))}
             </dl>
           )}
@@ -90,7 +89,7 @@ export default async function ProductPage({ params }: Props) {
             <div className="mt-8"><ModuleExplorer modules={p.modules} audience={p.audience} /></div>
             {p.features.length > 0 && (
               <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {p.features.map((f) => <li key={f} className="flex items-start gap-3 rounded-2xl border border-ink/10 bg-white p-4 text-sm font-medium"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-ink"><Check size={14} aria-hidden /></span>{f}</li>)}
+                {p.features.map((f) => <li key={f} className="flex items-start gap-3 rounded-lg border border-ink/10 bg-white p-4 text-sm font-medium"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-accent text-ink"><Check size={14} aria-hidden /></span>{f}</li>)}
               </ul>
             )}
           </div>
@@ -120,7 +119,7 @@ export default async function ProductPage({ params }: Props) {
               { icon: Users, t: "1:N group mode", d: "Capture a whole field crew or classroom in one go, instead of queueing people one by one. It suits places where time at the gate matters.", b: ["Mark a crew or classroom together", "Same verified, location-stamped record", "Rolls up into the same reports"] },
             ].map((x, i) => (
               <Reveal key={x.t} delay={i * 120} className="h-full">
-                <div className="on-dark h-full rounded-card bg-ink p-8 text-paper"><span className="grid h-12 w-12 place-items-center rounded-full bg-accent text-ink"><x.icon aria-hidden /></span><h4 className="mt-5 font-display text-2xl font-semibold">{x.t}</h4><p className="mt-3 text-paper/70">{x.d}</p><ul className="mt-5 space-y-2 border-t border-white/10 pt-4 text-sm text-paper/85">{x.b.map((y) => <li key={y} className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden />{y}</li>)}</ul></div>
+                <div className="on-dark h-full rounded-card bg-ink p-8 text-paper"><span className="grid h-12 w-12 place-items-center rounded-md bg-accent text-ink"><x.icon aria-hidden /></span><h4 className="mt-5 font-display text-2xl font-semibold">{x.t}</h4><p className="mt-3 text-paper/70">{x.d}</p><ul className="mt-5 space-y-2 border-t border-white/10 pt-4 text-sm text-paper/85">{x.b.map((y) => <li key={y} className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden />{y}</li>)}</ul></div>
               </Reveal>
             ))}
           </div>

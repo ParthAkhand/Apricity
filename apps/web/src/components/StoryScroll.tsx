@@ -44,14 +44,14 @@ export function StoryScroll() {
         {/* Overlapping cards give depth: a photo-style audit card under a dark review card. */}
         <div className="relative mx-auto h-80 w-full max-w-md" aria-hidden>
           <div className="absolute left-0 top-0 w-3/4 rounded-card border border-ink/10 bg-paper-200 p-5 shadow-xl">
-            <div className="grid h-28 place-items-center rounded-2xl bg-ink-700 text-accent"><Camera size={36} /></div>
-            <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-ink/60">Geo-tagged photo</p>
+            <div className="grid h-28 place-items-center rounded-lg bg-ink-700 text-accent"><Camera size={36} /></div>
+            <p className="mt-3 text-xs font-semibold text-ink/60">Geo-tagged photo</p>
             <p className="mt-1 font-display text-lg font-bold">Hygiene score 1 to 10</p>
           </div>
           <div className="on-dark absolute bottom-0 right-0 w-4/5 rounded-card border border-white/10 bg-ink-800 p-5 text-paper shadow-[0_20px_60px_-10px_var(--accent-glow)]">
             {[[ScanSearch, "AI scores the photo"], [UserCheck, "Sector In-charge approves"], [CheckCircle2, "City Commissioner reviews"]].map(([Icon, t], k) => {
               const I = Icon as typeof Camera;
-              return <div key={k} className="flex items-center gap-3 py-2 text-sm"><span className="grid h-8 w-8 place-items-center rounded-full bg-accent/15 text-accent"><I size={16} /></span>{t as string}</div>;
+              return <div key={k} className="flex items-center gap-3 py-2 text-sm"><span className="grid h-8 w-8 place-items-center rounded-md bg-accent/15 text-accent"><I size={16} /></span>{t as string}</div>;
             })}
           </div>
         </div>

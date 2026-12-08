@@ -5,12 +5,11 @@ import type { Product, Settings } from "@apricity/shared";
 import { productHref } from "@/lib/api";
 
 export function Footer({ settings: s, products }: { settings: Settings; products: Product[] }) {
-  const link = "inline-block py-1.5 text-paper/80 transition hover:translate-x-1 hover:text-accent";
+  const link = "inline-block py-1.5 text-paper/80 transition hover:text-accent";
   return (
     <footer className="on-dark relative overflow-hidden bg-ink text-paper">
       <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden />
-      <div className="glow-drift pointer-events-none absolute -bottom-40 left-1/3 h-96 w-96 rounded-full bg-accent/10 blur-[110px]" aria-hidden />
-      <div className="h-1 bg-gradient-to-r from-transparent via-accent to-transparent" aria-hidden />
+      <div className="h-1 bg-accent" aria-hidden />
       <div className="container-x relative grid gap-10 py-16 md:grid-cols-12">
         <div className="md:col-span-4">
           <Image src="/apricity-logo.png" alt={s.name} width={72} height={60} />

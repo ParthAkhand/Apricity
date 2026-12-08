@@ -40,7 +40,6 @@ export default async function Products() {
 
       <section className="container-x py-16 md:py-24">
         <div className="on-dark relative overflow-hidden rounded-sheet bg-ink px-6 py-14 text-center text-paper">
-          <div className="glow-drift pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-accent/20 blur-[100px]" aria-hidden />
           <div className="relative">
             <h2 className="font-display text-3xl font-medium sm:text-5xl">Not sure which product fits?</h2>
             <p className="mx-auto mt-3 max-w-xl text-paper/70">Tell us what you run and what you need to see. We will point you to the right starting point.</p>

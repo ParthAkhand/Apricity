@@ -28,7 +28,7 @@ export function ModuleExplorer({ modules, audience = [] }: { modules: M[]; audie
             <p className="mt-4 text-lg text-paper/80">{m.description}</p>
             {audience.length > 0 && (
               <div className="mt-8 border-t border-white/10 pt-5">
-                <p className="text-xs font-semibold uppercase tracking-widest text-paper/60">Built for</p>
+                <p className="text-xs font-semibold text-paper/60">Built for</p>
                 <ul className="mt-3 flex flex-wrap gap-2">{audience.map((a) => <li key={a} className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-sm text-paper/85">{a}</li>)}</ul>
               </div>
             )}

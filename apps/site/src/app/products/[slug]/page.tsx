@@ -11,13 +11,12 @@ import { Magnetic } from "@/components/Magnetic";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { Spot } from "@/components/Spot";
-import { getProduct, getProducts } from "@/lib/api";
+import { getProduct, getProducts, getSettings } from "@/lib/api";
+import { SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const revalidate = 60;
-
-// Pre-render known internal products; products added later in admin render on first visit.
+// Every internal product is pre-rendered at build time from packages/shared/src/seed.ts.
 export async function generateStaticParams() {
   return (await getProducts()).filter((p) => p.landingType === "INTERNAL").map((p) => ({ slug: p.slug }));
 }
@@ -26,7 +25,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProduct((await params).slug);
   if (!p || p.landingType !== "INTERNAL") return {};
   const url = `/products/${p.slug}`;
-  return { title: p.name, description: p.summary, alternates: { canonical: url }, openGraph: { title: p.name, description: p.summary, url, type: "website" } };
+  return {
+    title: p.name,
+    description: p.summary,
+    alternates: { canonical: url },
+    // A page-level openGraph replaces the inherited one, so the site image and name are repeated here.
+    openGraph: { title: p.name, description: p.summary, url, type: "website", siteName: "Apricity Digital", locale: "en_IN", images: "/opengraph-image" },
+  };
 }
 
 // The flagship gets the code-built showcase of its two signature surfaces: the command view and the Matrix Track
@@ -35,13 +40,29 @@ const FLAGSHIP = "matrix-track-2";
 
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
-  const [p, all] = await Promise.all([getProduct(slug), getProducts()]);
+  const [p, all, s] = await Promise.all([getProduct(slug), getProducts(), getSettings()]);
   if (!p || p.landingType !== "INTERNAL") notFound(); // EXTERNAL products never get an internal page
   const c = p.content;
   const opts = all.map((x) => ({ slug: x.slug, name: x.name }));
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: p.name,
+      description: p.summary,
+      url: `${SITE_URL}/products/${p.slug}`,
+      applicationCategory: "BusinessApplication",
+      publisher: { "@type": "Organization", name: s.name, parentOrganization: { "@type": "Organization", name: s.parentCompany } },
+    },
+    // FAQPage markup makes the FAQ eligible for rich results.
+    ...(c.faq.length > 0
+      ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }]
+      : []),
+  ];
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <PageHero
         title={c.headline || p.tagline}
         lead={p.summary}

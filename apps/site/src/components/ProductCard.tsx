@@ -11,7 +11,7 @@ type Props = { product: Product; href: string; external: boolean; wide?: boolean
 
 /** 4. Fully clickable spotlight card: pointer glow + up to 6deg tilt. External products open in a new tab. */
 export function ProductCard({ product: p, href, external, wide }: Props) {
-  // Hue by product order, so products added in the admin panel cycle the list.
+  // Hue by product order, so products added to the seed data cycle the list.
   const hue = HUES[(Math.max(p.order, 1) - 1) % HUES.length];
   const [lit, setLit] = useState(false);
   const px = useMotionValue(0.5);

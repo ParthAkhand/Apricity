@@ -8,13 +8,11 @@ dist/
 graphify-out/cache/
 graphify-out/20*/
 graphify-out/
-CLAUDE.md
+
 docs/*.tsbuildinfo
-apps/web/tsconfig.tsbuildinfo
 .graphifyignore
 
 apps/site/.env.local
-apps/api/uploads/
 .next-check/
 
 # SQLite file DB

@@ -1,6 +1,6 @@
 "use client";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { Check, MapPin, ScanFace, User } from "lucide-react";
 
 const MODES = [
@@ -14,12 +14,14 @@ export function FaceAttendanceMock() {
   const [mode, setMode] = useState<0 | 1>(0);
   const [marked, setMarked] = useState(6); // server/no-JS/reduced motion: all six marked
   const [auto, setAuto] = useState(true);
+  const ref = useRef<HTMLElement>(null);
+  const visible = useInView(ref); // cycle only while on screen
 
   useEffect(() => {
-    if (reduce || !auto) return;
+    if (reduce || !auto || !visible) return;
     const t = setInterval(() => setMode((m) => (m ? 0 : 1)), 5200);
     return () => clearInterval(t);
-  }, [reduce, auto]);
+  }, [reduce, auto, visible]);
 
   useEffect(() => {
     if (reduce || mode !== 1) return;
@@ -29,7 +31,7 @@ export function FaceAttendanceMock() {
   }, [reduce, mode]);
 
   return (
-    <figure className="mx-auto w-full max-w-[20rem]">
+    <figure ref={ref} className="mx-auto w-full max-w-[20rem]">
       <div className="rounded-[2.5rem] border border-hairline bg-surface-1 p-3 shadow-[0_30px_80px_rgb(212_77_240/0.25)]">
         <div className="overflow-hidden rounded-[2rem] bg-canvas">
           <div className="flex items-center justify-between px-5 pb-2 pt-4 text-[13px] text-ink-muted" aria-hidden>

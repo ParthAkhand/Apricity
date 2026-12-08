@@ -1,6 +1,6 @@
 "use client";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
 // Illustrative demo data only, generated from the ward index so server and client render the same values.
 // Not a deployment, client or claim; the figure caption says so.
@@ -35,12 +35,14 @@ const START = [1284, 312, 61];
 /** 3. Command-centre mock: ward map with scorecards, ticking counters, and the 20% rule as five passes a month. */
 export function CommandCentre() {
   const reduce = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const visible = useInView(ref); // timers run only while the mock is on screen
   const [sel, setSel] = useState(4);
   const [counts, setCounts] = useState(START);
   const [day, setDay] = useState(25); // server/no-JS/reduced motion: the finished month
 
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || !visible) return;
     let t = 0;
     const tick = setInterval(() => {
       t += 1;
@@ -52,14 +54,14 @@ export function CommandCentre() {
       clearInterval(tick);
       clearInterval(step);
     };
-  }, [reduce]);
+  }, [reduce, visible]);
 
   const w = wards[sel];
   const pass = Math.ceil(day / 5);
   const litInPass = (((day - 1) % 5) + 1) * 5;
 
   return (
-    <figure className="tile overflow-hidden p-4 sm:p-6">
+    <figure ref={ref} className="tile overflow-hidden p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4 text-sm">
         <span className="flex items-center gap-2 font-medium">
           <span className="relative flex h-2 w-2" aria-hidden>
@@ -73,13 +75,13 @@ export function CommandCentre() {
 
       <div className="grid gap-6 pt-5 md:grid-cols-[1.2fr_1fr]">
         <div>
-          <p className="mb-3 text-sm text-ink-muted" id="ward-help">Select a ward to see its scorecard</p>
+          <p className="mb-3 text-sm text-ink-muted" id="ward-help">Select a ward to see its scorecard. Arrow keys move between wards.</p>
           <svg viewBox={`0 0 ${W * 4.5 + 12} ${R * 2 + 3 * R + 12}`} className="w-full" role="group" aria-labelledby="ward-help">
             {wards.map((d, i) => (
               <g
                 key={d.n}
                 role="button"
-                tabIndex={0}
+                tabIndex={sel === i ? 0 : -1} // roving tab stop: one Tab into the map, arrows inside it
                 aria-label={`Ward ${d.n}, hygiene score ${d.score} of 10`}
                 aria-pressed={sel === i}
                 className="cursor-pointer outline-none [&:focus-visible>polygon]:stroke-signal [&:focus-visible>polygon]:[stroke-width:3]"
@@ -90,7 +92,13 @@ export function CommandCentre() {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     setSel(i);
+                    return;
                   }
+                  const step = { ArrowRight: 1, ArrowDown: 4, ArrowLeft: -1, ArrowUp: -4 }[e.key];
+                  const next = e.key === "Home" ? 0 : e.key === "End" ? wards.length - 1 : step === undefined ? null : (i + step + wards.length) % wards.length;
+                  if (next === null) return;
+                  e.preventDefault();
+                  (e.currentTarget.parentElement?.children[next] as SVGGElement | undefined)?.focus(); // focus selects via onFocus
                 }}
               >
                 <polygon
@@ -98,7 +106,8 @@ export function CommandCentre() {
                   fill={fill(d.score)}
                   stroke={sel === i ? "#F5AC45" : "#262626"}
                   strokeWidth={sel === i ? 3 : 1.5}
-                  className="transition-[stroke] duration-200"
+                  className="transition-[stroke,filter] duration-200"
+                  style={sel === i ? { filter: "drop-shadow(0 0 10px rgb(245 172 69 / 0.55))" } : undefined}
                 />
                 <text x={d.cx} y={d.cy + 5} textAnchor="middle" className="num fill-white text-[15px] font-medium" aria-hidden>
                   {d.n}

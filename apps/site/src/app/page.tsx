@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
 import type { Product } from "@apricity/shared";
@@ -13,6 +14,8 @@ import { getProducts, getSettings, isExternal, productHref } from "@/lib/api";
 
 const FLAGSHIP = "matrix-track-2";
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
 const audiences = [
   { title: "Municipal corporations and ULBs", text: "Commissioners and sector in-charges see attendance, sanitation audits and ward scorecards in one view." },
   { title: "Enterprises", text: "Verified, location-stamped attendance for field crews and site teams, wherever the work happens." },
@@ -21,7 +24,7 @@ const audiences = [
 
 export default async function Home() {
   const [settings, products] = await Promise.all([getSettings(), getProducts()]);
-  // The platform sections read the flagship's own data, so admin edits show here too. Hidden if it is unpublished.
+  // The platform sections read the flagship's own data (packages/shared seed), so content edits show here too. Hidden if unpublished.
   const flagship = products.find((p) => p.slug === FLAGSHIP);
   const words = settings.tagline.split(" ");
 

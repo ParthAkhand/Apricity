@@ -2,7 +2,8 @@
  *  so content never depends on hydration and stays visible without JS. */
 export function Reveal({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   return (
-    <div data-reveal className={className} style={delay ? { transitionDelay: `${delay}s` } : undefined}>
+    // The inline observer may add data-shown before hydration; that mismatch is intended.
+    <div data-reveal suppressHydrationWarning className={className} style={delay ? { transitionDelay: `${delay}s` } : undefined}>
       {children}
     </div>
   );

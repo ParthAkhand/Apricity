@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
-import type { Product } from "@apricity/shared";
 import { ClosingCTA } from "@/components/ClosingCTA";
 import { CommandCentre } from "@/components/CommandCentre";
+import { DashboardMock } from "@/components/DashboardMock";
 import { CountUp } from "@/components/CountUp";
+import { EstateScene } from "@/components/EstateScene";
 import { HeroMesh } from "@/components/HeroMesh";
-import { HowItWorks } from "@/components/HowItWorks";
 import { Magnetic } from "@/components/Magnetic";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
+import { Spotlight, type Slide } from "@/components/Spotlight";
 import { getProducts, getSettings, isExternal, productHref } from "@/lib/api";
 
-const FLAGSHIP = "matrix-track-2";
+// Key platforms shown in the home spotlight, in this order.
+const SPOTLIGHT = ["matrix-track-2", "matrix-estate"];
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -24,8 +26,16 @@ const audiences = [
 
 export default async function Home() {
   const [settings, products] = await Promise.all([getSettings(), getProducts()]);
-  // The platform sections read the flagship's own data (packages/shared seed), so content edits show here too. Hidden if unpublished.
-  const flagship = products.find((p) => p.slug === FLAGSHIP);
+  // Slides read each product's own seed data; an unpublished product drops out.
+  const slides: Slide[] = SPOTLIGHT.flatMap((slug) => products.filter((p) => p.slug === slug)).map((p) => ({
+    product: p,
+    href: productHref(p),
+    external: isExternal(p),
+    visual:
+      p.slug === "matrix-track-2" ? <CommandCentre />
+      : p.slug === "matrix-estate" ? <div className="grid gap-5"><EstateScene /><DashboardMock product={p} /></div>
+      : <DashboardMock product={p} />,
+  }));
   const words = settings.tagline.split(" ");
 
   return (
@@ -56,7 +66,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {flagship ? <CommandBand product={flagship} /> : null}
+      {slides.length > 0 ? <Spotlight slides={slides} /> : null}
 
       <section aria-labelledby="products-h" className="container-site py-18 lg:py-24">
         <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
@@ -73,25 +83,6 @@ export default async function Home() {
           ))}
         </ul>
       </section>
-
-      {flagship && flagship.modules.length > 0 ? <Platform product={flagship} /> : null}
-
-      {flagship && flagship.content.steps.length > 0 ? (
-        <section aria-labelledby="how-h" className="container-site grid gap-12 py-18 lg:grid-cols-12 lg:py-24">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
-              <h2 id="how-h" className="display-lg lg:text-[3.25rem]">From a photo in the field to the Commissioner&apos;s desk</h2>
-              <p className="mt-6 max-w-[44ch] text-lg text-ink-muted">
-                A field supervisor takes a geo-tagged photo, AI gives a hygiene score from 1 to 10, the Sector In-charge approves,
-                and the City Commissioner reviews.
-              </p>
-            </div>
-          </div>
-          <div className="lg:col-span-7">
-            <HowItWorks steps={flagship.content.steps} />
-          </div>
-        </section>
-      ) : null}
 
       <section aria-labelledby="who-h" className="container-site py-18 lg:py-24">
         <Reveal>
@@ -121,61 +112,5 @@ export default async function Home() {
 
       <ClosingCTA settings={settings} />
     </>
-  );
-}
-
-/** Flagship band: copy on the left, the interactive command-centre mock on the right. */
-function CommandBand({ product: p }: { product: Product }) {
-  return (
-    <section aria-labelledby="flagship-h" className="container-site grid gap-12 py-18 lg:grid-cols-12 lg:items-center lg:py-24">
-      <Reveal className="lg:col-span-5">
-        <p className="flex items-center gap-2 text-ink-muted"><span className="h-2 w-2 rounded-full bg-signal" aria-hidden />Flagship</p>
-        <h2 id="flagship-h" className="display-lg mt-4">{p.name}</h2>
-        <p className="subhead mt-5 max-w-[30ch]">{p.content.headline || p.tagline}</p>
-        <p className="mt-5 max-w-[52ch] text-ink-muted">{p.summary}</p>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <Magnetic><Link href={productHref(p)} className="pill-primary">Explore {p.name}</Link></Magnetic>
-          <Magnetic><Link href={`/contact?product=${p.slug}#lead-form`} className="pill-secondary">Request a demo</Link></Magnetic>
-        </div>
-      </Reveal>
-      <Reveal className="lg:col-span-7" delay={0.1}>
-        <CommandCentre />
-      </Reveal>
-    </section>
-  );
-}
-
-/** Modules marquee + module grid, read from the flagship's data. */
-function Platform({ product: p }: { product: Product }) {
-  const chips = [...p.modules.map((m) => m.title), ...p.features];
-  const row = (copy: boolean) => (
-    <ul aria-hidden={copy || undefined} className={`flex shrink-0 gap-3 pr-3 ${copy ? "marquee-copy" : ""}`}>
-      {chips.map((c, i) => (
-        <li key={i} className="whitespace-nowrap rounded-full border border-hairline bg-surface-1 px-5 py-3 text-lg">{c}</li>
-      ))}
-    </ul>
-  );
-  return (
-    <section aria-labelledby="platform-h" className="py-18 lg:py-24">
-      <div className="container-site">
-        <Reveal>
-          <h2 id="platform-h" className="display-lg max-w-[18ch]">{p.name} brings every field operation into one platform</h2>
-        </Reveal>
-      </div>
-      {/* 6. Marquee: pauses on hover/focus; wraps and stops under reduced motion. */}
-      <div className="marquee-wrap mt-12 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
-        <div className="marquee flex w-max">{row(false)}{row(true)}</div>
-      </div>
-      <ul className="container-site mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {p.modules.map((m, i) => (
-          <li key={m.title}>
-            <Reveal className="tile h-full p-7" delay={(i % 3) * 0.08}>
-              <h3 className="text-xl font-semibold tracking-[-0.02em]">{m.title}</h3>
-              <p className="mt-3 text-ink-muted">{m.description}</p>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }

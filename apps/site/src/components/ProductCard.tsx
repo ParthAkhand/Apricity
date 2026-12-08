@@ -43,6 +43,13 @@ export function ProductCard({ product: p, href, external, wide }: Props) {
         <span>
           <span className="display-md block">{p.name}</span>
           <span className={`mt-3 block text-lg leading-snug ${wide ? "max-w-[40ch]" : "max-w-[32ch]"}`}>{p.tagline}</span>
+          {p.modules.length > 0 ? (
+            <span className="mt-5 flex flex-wrap gap-2">
+              {p.modules.slice(0, wide ? 4 : 3).map((m) => (
+                <span key={m.title} className="rounded-full bg-black/30 px-3 py-1 text-sm">{m.title}</span>
+              ))}
+            </span>
+          ) : null}
         </span>
       </span>
       {external ? <span className="sr-only"> (opens in a new tab)</span> : null}

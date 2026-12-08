@@ -39,7 +39,8 @@ export function Header() {
       <motion.div aria-hidden data-motion className="absolute inset-x-0 top-0 h-0.5 origin-left bg-signal" style={{ scaleX: progress }} />
       <div className="container-site flex h-16 items-center justify-between gap-6">
         <Link href="/" className="flex items-center gap-3 rounded-full" aria-label="Apricity Digital, home">
-          <Image src="/apricity-logo.png" alt="" width={39} height={32} priority />
+          {/* Intrinsic 75:62 ratio (450x372 file); CSS sizes it so both dimensions change together. */}
+          <Image src="/apricity-logo.png" alt="" width={75} height={62} className="h-8 w-auto shrink-0" priority />
           <span className="font-display text-lg font-semibold tracking-[-0.03em]">Apricity Digital</span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex" onMouseLeave={() => setHover(null)}>

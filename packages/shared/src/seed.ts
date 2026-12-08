@@ -185,4 +185,51 @@ export const seedProducts: ProductInput[] = [
     order: 4,
     published: true,
   },
+  {
+    slug: "mrf-management",
+    name: "MRF Management",
+    tagline: "Run a Material Recovery Facility from gate to invoice",
+    // Summarised from docs/SOFTWARE_OVERVIEW.md. Plant and city names left out on purpose (no deployments named). CONFIRM name and wording.
+    summary:
+      "Management software for Material Recovery Facilities: vehicle weighing, sorting, machines, maintenance, stock, sales, billing, cash, staff and security in one system.",
+    audience: ["Material Recovery Facility operators", "Plant heads and supervisors", "Organizations running more than one plant"],
+    modules: [
+      { title: "Gate and weighing", description: "Security gate entries, weigh-in and weigh-out with live weighbridge readings and approvals for manual or underweight entries." },
+      { title: "Sorting and production", description: "Worker-wise live sorting, baling reports, production and stock ledgers." },
+      { title: "Machines and maintenance", description: "Shredder and trommel logs, fire pump checks and maintenance checklists with photos." },
+      { title: "Stock and inventory", description: "Stock position register, dispatches, audits and inward-to-dispatch flow." },
+      { title: "Sales and billing", description: "Material and cash sales, tax invoices, bill logs and Tally voucher export." },
+      { title: "People, security and housekeeping", description: "Biometric attendance, night patrolling and hourly cleaning compliance." },
+    ],
+    features: [
+      "Live weighbridge weight with a record of how each weight was entered",
+      "Plant-wise access with fine-grained permissions",
+      "Daily analysis dashboards and report downloads",
+      "Petty cash and income cashbooks",
+      "Automatic WhatsApp summaries and dispatch messages",
+      "Web app plus an Android and iOS app",
+    ],
+    metrics: [],
+    media: {},
+    content: {
+      headline: "Every truck, bale and bill at your plant, on one record.",
+      problem: "A recovery plant runs on weighbridge slips, sorting sheets, machine logs and cash books kept in different places.",
+      outcome: "One system where inward weight, sorting, stock, sales and staff records connect, with dashboards for plant heads.",
+      steps: [
+        { title: "Weigh in", description: "Vehicles are logged at the gate and weighed with live weighbridge readings." },
+        { title: "Sort and process", description: "Sorting, baling and machine runs are recorded by shift and worker." },
+        { title: "Sell and bill", description: "Dispatches are weighed out, approved and invoiced." },
+        { title: "Review", description: "Plant heads see daily dashboards and automatic summaries." },
+      ],
+      faq: [
+        { q: "Can one team manage several plants?", a: "Yes. Each user is assigned one or more plants, and access is set by plant and by permission." },
+        { q: "Is there a mobile app?", a: "Yes. An Android and iOS app covers a smaller set of features, including inward entries, sorting, sales and attendance." },
+      ],
+      notes: "// CONFIRM: copy summarised from docs/SOFTWARE_OVERVIEW.md.",
+    },
+    landingType: "EXTERNAL",
+    externalUrl: "https://mrf-management.duckdns.org/",
+    order: 5,
+    published: true,
+  },
 ];

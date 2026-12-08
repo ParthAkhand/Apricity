@@ -41,7 +41,7 @@ export default function AdminLeads() {
         <h1 className="font-display text-3xl font-bold">Enquiries</h1>
         <div className="flex items-center gap-3">
           <label className="sr-only" htmlFor="src">Filter by source</label>
-          <select id="src" className="rounded border border-ink/25 p-2 text-sm" value={source} onChange={(e) => setSource(e.target.value)}>
+          <select id="src" className="rounded border border-ink/45 p-2 text-sm" value={source} onChange={(e) => setSource(e.target.value)}>
             <option value="">All sources</option>
             {[...new Set(leads.map((l) => l.source))].map((x) => <option key={x}>{x}</option>)}
           </select>
@@ -62,7 +62,7 @@ export default function AdminLeads() {
                 <td className="max-w-xs p-3">{l.message}{l.resumeName && <><br /><button className="mt-1 text-accent-d underline" onClick={() => downloadResume(l)}>Download resume: {l.resumeName}</button></>}</td>
                 <td className="p-3">
                   <label className="sr-only" htmlFor={`s-${l.id}`}>Status for {l.name}</label>
-                  <select id={`s-${l.id}`} className="rounded border border-ink/25 p-1" value={l.status} onChange={(e) => setStatus(l.id, e.target.value as Lead["status"])}>
+                  <select id={`s-${l.id}`} className="rounded border border-ink/45 p-1" value={l.status} onChange={(e) => setStatus(l.id, e.target.value as Lead["status"])}>
                     <option>NEW</option><option>CONTACTED</option><option>CLOSED</option>
                   </select>
                 </td>

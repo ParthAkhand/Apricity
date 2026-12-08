@@ -58,9 +58,9 @@
 }
 
 @keyframes hero-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-@keyframes hero-bar { from { width: 0; } to { width: var(--w); } }
+@keyframes hero-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .hero-pulse { animation: hero-pulse 2.4s ease-in-out infinite; }
-.hero-bar { width: var(--w); animation: hero-bar 1.2s ease-out backwards; }
+.hero-bar { width: var(--w); transform-origin: left; animation: hero-bar 1.2s ease-out backwards; }
 
 @keyframes float-slow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes dash-flow { to { stroke-dashoffset: -36; } }

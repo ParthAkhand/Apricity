@@ -25,7 +25,7 @@ export default function AdminSettings() {
   }
 
   if (!s) return <p className="text-sm">Loading…</p>;
-  const field = "w-full rounded-lg border border-ink/25 bg-white px-3 py-2 text-sm";
+  const field = "w-full rounded-lg border border-ink/45 bg-white px-3 py-2 text-sm";
   return (
     <form onSubmit={save} className="grid max-w-2xl gap-4">
       <h1 className="font-display text-3xl font-bold">Company settings</h1>

@@ -8,7 +8,7 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/technology", destination: "/about", permanent: true },
-      { source: "/blank-1", destination: "/products/matrix-track-2", permanent: true },
+      { source: "/blank-1", destination: "https://matrixtrack20.in/", permanent: true },
       { source: "/blank-2", destination: "/careers", permanent: true },
       { source: "/blank-4", destination: "/", permanent: true },
       { source: "/blank-4-1", destination: "/support-policy", permanent: true },

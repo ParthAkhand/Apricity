@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowUpRight, Compass, Target } from "lucide-react";
 import { ClosingCTA } from "@/components/ClosingCTA";
 import { CountUp } from "@/components/CountUp";
@@ -76,12 +77,24 @@ export default async function About() {
       ) : null}
 
       <section aria-labelledby="lead-h" className="container-site grid gap-5 py-18 md:grid-cols-2 lg:py-24">
-        {/* Founder: name, title and the one line the current site gives. No photo by decision. */}
+        {/* Founder: name, title, photo (supplied by the user) and the one line the current site gives. */}
         <Reveal className="h-full">
           <div className="tile h-full p-8 sm:p-10">
             <h2 id="lead-h" className="text-lg text-ink-muted">Leadership</h2>
-            <p className="display-md mt-8">{s.founder.name}</p>
-            <p className="mt-1 text-xl text-signal">{s.founder.title}</p>
+            <div className="mt-8 flex items-center gap-5">
+              <Image
+                src="/founder-sunpreet-singh.png"
+                alt={`${s.founder.name}, ${s.founder.title}`}
+                width={632}
+                height={868}
+                sizes="112px"
+                className="h-36 w-28 shrink-0 rounded-2xl object-cover object-top"
+              />
+              <div>
+                <p className="display-md">{s.founder.name}</p>
+                <p className="mt-1 text-xl text-signal">{s.founder.title}</p>
+              </div>
+            </div>
             <p className="mt-5 text-lg text-ink-muted">Guiding our vision with expertise and innovation, he is dedicated to driving excellence and building a sustainable future for our organization.</p>
           </div>
         </Reveal>

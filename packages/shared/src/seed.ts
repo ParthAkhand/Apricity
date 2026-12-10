@@ -7,7 +7,7 @@ export const seedSettings: Settings = {
   phone: "+91 9111 8999 09",
   email: "info@apricitydigital.in",
   parentCompany: "Human Matrix Securite",
-  founder: { name: "Capt. Sunpreet Singh", title: "CEO" },
+  founder: { name: "Capt. Sunpreet Singh", title: "Founder and CEO" },
   // Old-site stats, kept as given; the Director must confirm them.
   stats: [
     { value: "11+", label: "Cities", verified: false },

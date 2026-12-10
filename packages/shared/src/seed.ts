@@ -7,7 +7,7 @@ export const seedSettings: Settings = {
   phone: "+91 9111 8999 09",
   email: "info@apricitydigital.in",
   parentCompany: "Human Matrix Securite",
-  founder: { name: "Capt. Sunpreet Singh", title: "CEO" },
+  founder: { name: "Capt. Sunpreet Singh", title: "Founder and CEO" },
   // Old-site stats, kept as given; the Director must confirm them.
   stats: [
     { value: "11+", label: "Cities", verified: false },
@@ -81,8 +81,8 @@ export const seedProducts: ProductInput[] = [
       ],
       notes: "// CONFIRM: module descriptions are summarised from the brief.",
     },
-    landingType: "INTERNAL",
-    externalUrl: null,
+    landingType: "EXTERNAL",
+    externalUrl: "https://matrixtrack20.in/",
     order: 1,
     published: true,
   },
@@ -228,7 +228,7 @@ export const seedProducts: ProductInput[] = [
       notes: "// CONFIRM: copy summarised from docs/SOFTWARE_OVERVIEW.md.",
     },
     landingType: "EXTERNAL",
-    externalUrl: "https://mrf-management.duckdns.org/",
+    externalUrl: "https://solaris.humanmatrix.online/",
     order: 5,
     published: true,
   },

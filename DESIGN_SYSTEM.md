@@ -1,23 +1,29 @@
 # Design system
 
-Dark hero + white content sheet, one mint accent, large radii, pill buttons.
+Civic navy, survey-paper grey and one marigold accent (the high-vis colour of field crews). Signage-like type, small radii, ruled sections instead of card walls.
 
 ## Tokens
 Defined in `apps/web/src/app/globals.css` (`:root`) and mapped in `apps/web/tailwind.config.ts`.
-**Change the accent:** edit `--accent`, `--accent-rgb`, `--accent-ink`, `--accent-ink-rgb` (AA-safe on light) and `--accent-glow`. Hex and RGB-channel pairs must match.
-Radii: `--radius-sheet` 40px, `--radius-card` 24px, buttons are full pills.
+
+| Token | Value | Use |
+|---|---|---|
+| `--bg-dark` (`ink`) | #0E2033 civic navy | text on light, dark sections |
+| `--bg-light-soft` (`paper`) | #F2F4F6 survey paper | page background |
+| `--accent` | #F4A51C marigold | buttons, map assets, markers |
+| `--accent-ink` (`accent-d`) | #8A5300 | accent text on light (AA) |
+| `--radius-card` / `--radius-sheet` | 8px / 12px | cards / large panels |
+
+**Change the accent:** edit `--accent`, `--accent-rgb`, `--accent-ink`, `--accent-ink-rgb`. Hex and RGB-channel pairs must match. A few SVG mockups hard-code `#F4A51C`; grep for it.
+
+## Type
+Archivo (variable, set at `font-stretch: 112%`) for headings and buttons; Public Sans for body. Labels (`.eyebrow`) are sentence case with a small marigold square, never uppercase.
 
 ## Components
-- `.btn .btn-primary | .btn-ghost | .btn-dark`: pill buttons, glow, 2px press.
-- `.sheet`: white rounded-top sheet overlapping the dark hero (home). `PageHero` draws the same edge on inner pages.
-- `SplitText`: kinetic per-character headline (CSS only, `sr-only` copy for screen readers).
-- `Spot`: cursor spotlight + max 4deg tilt for dark cards.
-- `StoryScroll`: sticky scroll-linked statement list (plain list under 768px).
-- `Reveal`, `CountUp`: scroll reveal and count-up.
+- `.btn .btn-primary | .btn-ghost | .btn-dark`: 6px-radius signage buttons, 1px press.
+- `.grid-bg`: survey graticule lines on dark sections.
+- `CoverageMap`: hero signature. Ward map whose assets light up in five daily 20% passes (the 20% rule), once on load.
+- `ProductCard`: whole card is one link; hover darkens the border.
+- `PageHero`, `Spot`, `StoryScroll`, `Reveal`, `CountUp`: unchanged behaviour, retinted by tokens.
 
 ## Motion rules
-Transform/opacity only. Hero copy fades as the sheet slides over it via CSS `animation-timeline: scroll()` (progressive enhancement). `prefers-reduced-motion` collapses all animation; `Spot` and counters skip their effects.
-
-## Deviations from the brief
-- No new dependencies (no framer-motion/lenis): CSS + IntersectionObserver cover the spec.
-- Not done: route page transitions, skeleton shimmer, toasts, partner marquee (only 3 partners), parallax mockups.
+One orchestrated moment per page (the map sweep on home). Transform/opacity/colour only. `prefers-reduced-motion` shows the map already complete and collapses all animation.

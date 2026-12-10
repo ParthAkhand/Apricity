@@ -228,7 +228,7 @@ export const seedProducts: ProductInput[] = [
       notes: "// CONFIRM: copy summarised from docs/SOFTWARE_OVERVIEW.md.",
     },
     landingType: "EXTERNAL",
-    externalUrl: "https://mrf-management.duckdns.org/",
+    externalUrl: "https://solaris.humanmatrix.online/",
     order: 5,
     published: true,
   },

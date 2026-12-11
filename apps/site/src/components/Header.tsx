@@ -9,8 +9,8 @@ import { Magnetic } from "./Magnetic";
 
 // Labels match their routes (the old Wix site did not).
 const nav = [
-  { href: "/products", label: "Products" },
   { href: "/services", label: "Services" },
+  { href: "/products", label: "Products" },
   { href: "/about", label: "About" },
   { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },

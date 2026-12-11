@@ -4,14 +4,14 @@ import type { Settings } from "@apricity/shared";
 import { telHref } from "@/lib/api";
 import { Magnetic } from "./Magnetic";
 import { Reveal } from "./Reveal";
+import { fill, hueOf } from "./Spot";
 
 /** Closing spotlight card: request a demo + contact facts. `href` lets a landing page point at its own form. */
 export function ClosingCTA({ settings: s, title = "See it on your own data", href = "/contact#lead-form" }: { settings: Settings; title?: string; href?: string }) {
   return (
     <section aria-labelledby="cta-h" className="container-site pb-24 lg:pb-32">
       <Reveal className="relative overflow-hidden rounded-spot border border-hairline bg-surface-1 p-8 sm:p-12 lg:p-16">
-        {/* Coral + violet light at 60% max under pure-white text (6.45:1 and up). */}
-        <span aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(60% 90% at 100% 100%, rgb(255 85 119 / 0.6), transparent 70%), radial-gradient(50% 70% at 0% 0%, rgb(106 76 245 / 0.45), transparent 70%)" }} />
+        <span aria-hidden className="pointer-events-none absolute inset-0" style={{ background: fill(hueOf(0)) }} />
         <div className="relative grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <h2 id="cta-h" className="display-lg max-w-[12ch]">{title}</h2>

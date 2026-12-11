@@ -198,7 +198,6 @@ export default async function ProductPage({ params }: Props) {
 
       <section id="demo" aria-labelledby="demo-h" className="container-site scroll-mt-20 pb-24 lg:pb-32">
         <Reveal className="relative overflow-hidden rounded-spot border border-hairline bg-surface-1 p-6 sm:p-10 lg:p-14">
-          <span aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 60% at 100% 0%, rgb(106 76 245 / 0.5), transparent 70%)" }} />
           <div className="relative grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <h2 id="demo-h" className="display-lg">Request a demo</h2>

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#090909" };
+export const viewport: Viewport = { themeColor: "#232428" };
 
 // Runs before first paint: marks JS as present so reveal CSS may hide unseen blocks (globals.css).
 const JS_FLAG = "document.documentElement.classList.add('js')";

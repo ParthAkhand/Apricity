@@ -18,10 +18,11 @@ const SPOTLIGHT = ["matrix-track-2", "matrix-estate"];
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+// Each tile opens its part of the Services page.
 const audiences = [
-  { title: "Municipal corporations and ULBs", text: "Commissioners and sector in-charges see attendance, sanitation audits and ward scorecards in one view." },
-  { title: "Enterprises", text: "Verified, location-stamped attendance for field crews and site teams, wherever the work happens." },
-  { title: "Institutions", text: "Face attendance for classrooms and staff, one person at a time or a whole group at once." },
+  { id: "cities", title: "Municipal corporations and ULBs", text: "Commissioners and sector in-charges see attendance, sanitation audits and ward scorecards in one view." },
+  { id: "enterprises", title: "Enterprises", text: "Verified, location-stamped attendance for field crews and site teams, wherever the work happens." },
+  { id: "institutions", title: "Institutions", text: "Face attendance for classrooms and staff, guard patrols, and complaints tracked down to the room." },
 ];
 
 export default async function Home() {
@@ -55,12 +56,12 @@ export default async function Home() {
             <p className="display-md">{settings.brandLine}</p>
             {/* Pure white over the mesh: 5.9:1 or better at the brightest blob (DESIGN.md 1). */}
             <p className="subhead mt-4">
-              {settings.name} builds software for municipal corporations, enterprises and institutions: face attendance for field
-              teams, sanitation audits, and a command view for the people who run a city.
+              {settings.name} makes phone apps and dashboards that show the people in charge of a city, campus or company what is
+              happening on the ground: who came to work, what was cleaned and what was checked, with a photo as proof.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Magnetic><Link href="/contact#lead-form" className="pill-primary">Request a demo</Link></Magnetic>
-              <Magnetic><Link href="/products" className="pill-secondary">Explore products</Link></Magnetic>
+              <Magnetic><Link href="/services" className="pill-secondary">See what we do</Link></Magnetic>
             </div>
           </div>
         </div>
@@ -91,9 +92,12 @@ export default async function Home() {
         <ul className="mt-12 grid gap-5 md:grid-cols-3">
           {audiences.map((a, i) => (
             <li key={a.title}>
-              <Reveal className="tile h-full p-7" delay={i * 0.08}>
-                <h3 className="text-xl font-semibold tracking-[-0.02em]">{a.title}</h3>
-                <p className="mt-3 text-ink-muted">{a.text}</p>
+              <Reveal className="h-full" delay={i * 0.08}>
+                <Link href={`/services#${a.id}`} className="tile block h-full p-7">
+                  <h3 className="text-xl font-semibold tracking-[-0.02em]">{a.title}</h3>
+                  <p className="mt-3 text-ink-muted">{a.text}</p>
+                  <span className="link mt-5 inline-block">What we do for you</span>
+                </Link>
               </Reveal>
             </li>
           ))}

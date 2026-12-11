@@ -22,7 +22,7 @@ export default async function OgImage() {
           justifyContent: "space-between",
           padding: 72,
           color: "#FFFFFF",
-          backgroundColor: "#090909",
+          backgroundColor: "#232428",
           backgroundImage:
             "radial-gradient(circle at 92% 8%, rgba(106,76,245,0.75), transparent 45%), radial-gradient(circle at 100% 90%, rgba(212,77,240,0.55), transparent 40%), radial-gradient(circle at 60% 120%, rgba(255,85,119,0.5), transparent 40%)",
         }}

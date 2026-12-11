@@ -6,11 +6,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: "#090909",
-        "surface-1": "#141414",
-        "surface-2": "#1C1C1C",
-        hairline: "#262626",
-        ink: { DEFAULT: "#FFFFFF", muted: "#A1A1A1" },
+        canvas: "#232428",
+        "surface-1": "#2E3035",
+        "surface-2": "#3A3C42",
+        hairline: "#4A4C53",
+        ink: { DEFAULT: "#FFFFFF", muted: "#B4B4B4" },
         signal: "#F5AC45", // apricot from the logo: links, focus, selection, live dots only
         danger: "#FF6B6B",
         violet: "#6A4CF5",

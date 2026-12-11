@@ -23,7 +23,3 @@ Without `NEXT_PUBLIC_SHEETS_URL`, the site still runs, but the forms tell people
 | `npm run dev` | site with reload |
 | `npm run build` / `npm start` | production build / serve it |
 | `npm run lint` / `npm run typecheck` | ESLint, TypeScript (strict) |
-
-## Deploy (Vercel)
-
-Import the repo, set **Root Directory** to `apps/site`, and add the environment variable `NEXT_PUBLIC_SHEETS_URL`. It is baked into the build, so redeploy after changing it. No other services or secrets are needed.

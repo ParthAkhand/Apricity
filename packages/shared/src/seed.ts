@@ -24,21 +24,22 @@ export const seedProducts: ProductInput[] = [
   {
     slug: "matrix-track-2",
     name: "Matrix Track 2.0",
-    tagline: "Integrated Command & Control Centre for cities and enterprises",
+    // Card wording uses the buyer's terms and the Pragati 50 ask from the MT 2.0 demo script. CONFIRM with the team.
+    tagline: "Digital monitoring for Nagar Nigams: a cleanliness score for every ward, with photo proof, the way Pragati 50 asks",
     summary:
-      "One platform for attendance, sanitation audits, collection monitoring, processing, surveys and a command dashboard with a Commissioner View.",
+      "For Municipal Commissioners and ULB heads. Staff attendance, sanitation checks, garbage collection, processing plants and city surveys come together on one Commissioner dashboard, live on your city's own data within days.",
     audience: [
       "Municipal commissioners (Nagar Nigam / ULBs)",
       "Enterprise heads",
       "Field supervisors and sector in-charges",
     ],
     modules: [
-      { title: "Matrix Track", description: "Facial attendance for the field workforce." },
-      { title: "Swachh Parvv", description: "Civic sanitation audit with geo-tagged photos and hygiene scoring." },
-      { title: "Task Force", description: "Collection and vehicle monitoring." },
-      { title: "MRF and processing", description: "Monitoring for material recovery and processing." },
-      { title: "Survekshan", description: "Surveys and ranking." },
-      { title: "Command dashboard", description: "Ward scorecards and a Commissioner View." },
+      { title: "Staff attendance", description: "Matrix Track: facial attendance for the field workforce." },
+      { title: "Cleanliness checks", description: "Swachh Parvv: civic sanitation audit with geo-tagged photos and hygiene scoring." },
+      { title: "Garbage collection", description: "Task Force: collection and vehicle monitoring." },
+      { title: "Waste processing", description: "MRF: monitoring for material recovery and processing." },
+      { title: "City surveys", description: "Survekshan: surveys and ranking." },
+      { title: "One dashboard", description: "Ward scorecards and a Commissioner View." },
     ],
     features: [
       "Live GIS asset map",
@@ -91,12 +92,12 @@ export const seedProducts: ProductInput[] = [
     name: "Matrix Track",
     tagline: "Face-recognition attendance for field crews, classrooms and enterprises",
     summary:
-      "Facial recognition attendance with 1:1 and 1:N group mode, geotagging and leave management. The entry module of Matrix Track 2.0.",
+      "Face-recognition attendance for one person or a whole crew in a single photo, with geotagged check-ins and leave management. The entry module of Matrix Track 2.0.",
     audience: ["Municipal field workforce", "Enterprises", "Institutions"],
     modules: [
-      { title: "1:1 attendance", description: "Individual facial recognition check-in." },
-      { title: "1:N group mode", description: "Mark a whole crew or classroom in one capture." },
-      { title: "Geotagging", description: "Each mark carries its location." },
+      { title: "Face attendance", description: "Each person checks in with a quick face scan." },
+      { title: "Group attendance", description: "Mark a whole crew or classroom with one photo." },
+      { title: "Geotagged attendance", description: "Every check-in records where it happened." },
       { title: "Leave management", description: "Track and approve leave." },
     ],
     features: ["Facial recognition", "Group attendance", "Geotagged marks", "Leave management"],
@@ -114,7 +115,7 @@ export const seedProducts: ProductInput[] = [
       ],
       faq: [
         { q: "Is Matrix Track part of Matrix Track 2.0?", a: "Yes. It is the entry module of Matrix Track 2.0." },
-        { q: "Can it mark a group at once?", a: "Yes, in 1:N group mode." },
+        { q: "Can it mark a group at once?", a: "Yes. Group attendance marks a whole crew or classroom from one photo." },
       ],
       notes: "",
     },
@@ -146,8 +147,11 @@ export const seedProducts: ProductInput[] = [
     // Wording follows matrixestate.in (client-rendered; text read from its page bundle). CONFIRM with the team.
     summary:
       "Helps organizations model, manage and audit their physical estate, from campuses down to individual rooms, with AI and dedicated operations.",
-    audience: ["Campuses and institutions", "Hospitals and corporate branches", "Organizations with multi-site facilities"],
+    audience: ["Campuses and institutions", "Hospitals and corporate branches", "Organizations with multi-site facilities", "Security heads and guard supervisors"],
     modules: [
+      // Guard modules read from matrixestate.in's Guard Patrolling and Guard Management Dashboard pages.
+      { title: "Guard patrolling", description: "QR checkpoints and patrol routes in a fixed or any order, night duty rosters, and scans checked against GPS and shift timings." },
+      { title: "Guard management dashboard", description: "Live campus patrol map, guard-wise activity, completed and incomplete rounds, and night duty attendance from the Guard Supervisor app." },
       { title: "Organization management", description: "Provision multi-tenant organizations and assign administrators." },
       { title: "Users and memberships", description: "Link user accounts to organizations and keep track of their access." },
       { title: "Roles and permissions", description: "Access scoped by organization, by role, and down to individual rooms." },
@@ -160,6 +164,7 @@ export const seedProducts: ProductInput[] = [
       "Facility complaints and maintenance requests",
       "Facility discussion threads",
       "Live patrol tracking through Matrix Track",
+      "Flags for missed rounds, unusually fast rounds and guards who reported but did not patrol",
       "Operations run on site for you",
     ],
     metrics: [],
@@ -176,6 +181,7 @@ export const seedProducts: ProductInput[] = [
       ],
       faq: [
         { q: "Is data shared between organizations?", a: "No. Data stays isolated between organizations at every level." },
+        { q: "How do we know the guards did their rounds?", a: "Guards scan a QR code at each checkpoint. Each scan can be checked against GPS and shift timings, and the dashboard flags missed, incomplete or unusually fast rounds." },
         { q: "Can you run operations for us?", a: "Yes. We deploy the platform, operate day-to-day facilities, and add modules as requirements grow." },
       ],
       notes: "// CONFIRM: copy summarised from matrixestate.in.",

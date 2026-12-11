@@ -19,7 +19,7 @@ export function HowItWorks({ steps }: { steps: Step[] }) {
         <motion.li
           key={s.title}
           className="relative rounded-card p-5 transition-colors duration-300 sm:p-6"
-          style={{ backgroundColor: active === i ? "#222327" : "transparent" }}
+          style={{ backgroundColor: active === i ? "#2E3035" : "transparent" }}
           viewport={{ margin: "-45% 0px -45% 0px" }}
           onViewportEnter={() => setActive(i)}
         >

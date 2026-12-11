@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { Check, MapPin, ScanFace, User } from "lucide-react";
 
 const MODES = [
-  { id: "single", label: "1:1", text: "One person, one face" },
-  { id: "group", label: "1:N", text: "A whole crew or class at once" },
+  { id: "single", label: "Single", text: "One person, one face" },
+  { id: "group", label: "Group", text: "A whole crew or class at once" },
 ] as const;
 
-/** Face-attendance app mock: 1:1 and 1:N group mode with geotag. Auto-cycles modes unless reduced motion; buttons switch it. */
+/** Face-attendance app mock: single and group mode with geotag. Auto-cycles modes unless reduced motion; buttons switch it. */
 export function FaceAttendanceMock() {
   const reduce = useReducedMotion();
   const [mode, setMode] = useState<0 | 1>(0);

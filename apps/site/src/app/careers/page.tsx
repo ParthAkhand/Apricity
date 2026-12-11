@@ -15,7 +15,7 @@ const values = [
 ];
 
 const areas = [
-  { icon: ScanFace, t: "Face recognition", d: "Attendance in 1:1 and 1:N group mode, with geotagging and leave management." },
+  { icon: ScanFace, t: "Face recognition", d: "Face attendance for one person or a whole group, with geotagged check-ins and leave management." },
   { icon: MapPinned, t: "Maps and field operations", d: "Live GIS asset maps, geo-tagged audits, and collection and vehicle monitoring." },
   { icon: BrainCircuit, t: "AI scoring", d: "Hygiene scoring from photos, and models that turn field data into decisions." },
   { icon: Radio, t: "Dashboards", d: "Ward scorecards and a Commissioner View that match the ULB dashboard." },

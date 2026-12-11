@@ -104,7 +104,7 @@ export function CommandCentre() {
                 <polygon
                   points={hex(d.cx, d.cy)}
                   fill={fill(d.score)}
-                  stroke={sel === i ? "#F5AC45" : "#3B3C42"}
+                  stroke={sel === i ? "#F5AC45" : "#4A4C53"}
                   strokeWidth={sel === i ? 3 : 1.5}
                   className="transition-[stroke,filter] duration-200"
                   style={sel === i ? { filter: "drop-shadow(0 0 10px rgb(245 172 69 / 0.55))" } : undefined}

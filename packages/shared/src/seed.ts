@@ -92,12 +92,12 @@ export const seedProducts: ProductInput[] = [
     name: "Matrix Track",
     tagline: "Face-recognition attendance for field crews, classrooms and enterprises",
     summary:
-      "Facial recognition attendance with 1:1 and 1:N group mode, geotagging and leave management. The entry module of Matrix Track 2.0.",
+      "Face-recognition attendance for one person or a whole crew in a single photo, with geotagged check-ins and leave management. The entry module of Matrix Track 2.0.",
     audience: ["Municipal field workforce", "Enterprises", "Institutions"],
     modules: [
-      { title: "1:1 attendance", description: "Individual facial recognition check-in." },
-      { title: "1:N group mode", description: "Mark a whole crew or classroom in one capture." },
-      { title: "Geotagging", description: "Each mark carries its location." },
+      { title: "Face attendance", description: "Each person checks in with a quick face scan." },
+      { title: "Group attendance", description: "Mark a whole crew or classroom with one photo." },
+      { title: "Geotagged attendance", description: "Every check-in records where it happened." },
       { title: "Leave management", description: "Track and approve leave." },
     ],
     features: ["Facial recognition", "Group attendance", "Geotagged marks", "Leave management"],
@@ -115,7 +115,7 @@ export const seedProducts: ProductInput[] = [
       ],
       faq: [
         { q: "Is Matrix Track part of Matrix Track 2.0?", a: "Yes. It is the entry module of Matrix Track 2.0." },
-        { q: "Can it mark a group at once?", a: "Yes, in 1:N group mode." },
+        { q: "Can it mark a group at once?", a: "Yes. Group attendance marks a whole crew or classroom from one photo." },
       ],
       notes: "",
     },

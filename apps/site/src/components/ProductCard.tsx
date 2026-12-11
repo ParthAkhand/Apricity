@@ -4,7 +4,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Product } from "@apricity/shared";
-import { HUES } from "./Spot";
+import { HUES, fill } from "./Spot";
 
 
 type Props = { product: Product; href: string; external: boolean; wide?: boolean };
@@ -24,12 +24,11 @@ export function ProductCard({ product: p, href, external, wide }: Props) {
 
   const body = (
     <>
-      <span aria-hidden className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(70% 80% at 100% 0%, rgb(${hue} / 0.6), transparent 70%)` }} />
       <motion.span
         aria-hidden
         data-motion
         className="pointer-events-none absolute inset-0"
-        style={{ x: glowX, y: glowY, background: `radial-gradient(35% 45% at 50% 50%, rgb(${hue} / 0.55), transparent)` }}
+        style={{ x: glowX, y: glowY, background: "radial-gradient(35% 45% at 50% 50%, rgb(255 255 255 / 0.1), transparent)" }}
         animate={{ opacity: lit ? 1 : 0 }}
         transition={{ duration: 0.3 }}
       />
@@ -56,7 +55,7 @@ export function ProductCard({ product: p, href, external, wide }: Props) {
     </>
   );
 
-  const cls = "group relative block h-full overflow-hidden rounded-spot border border-hairline bg-surface-1 p-7 text-ink sm:p-8";
+  const cls = "group relative block h-full overflow-hidden rounded-spot border border-white/10 bg-surface-1 p-7 text-ink sm:p-8";
   const handlers = {
     onPointerMove: (e: React.PointerEvent<HTMLElement>) => {
       if (e.pointerType === "touch") return;
@@ -77,9 +76,9 @@ export function ProductCard({ product: p, href, external, wide }: Props) {
   return (
     <motion.div data-motion className="h-full" style={{ rotateX, rotateY, transformPerspective: 1000 }}>
       {external ? (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={cls} {...handlers}>{body}</a>
+        <a href={href} target="_blank" rel="noopener noreferrer" className={cls} style={{ background: fill(hue) }} {...handlers}>{body}</a>
       ) : (
-        <Link href={href} className={cls} {...handlers}>{body}</Link>
+        <Link href={href} className={cls} style={{ background: fill(hue) }} {...handlers}>{body}</Link>
       )}
     </motion.div>
   );

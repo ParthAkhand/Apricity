@@ -165,7 +165,7 @@ export function CommandCentre() {
 
         <div>
           <div className="flex items-center justify-between text-sm">
-            <span className="font-medium">The 20% rule</span>
+            <span className="font-medium">Every asset checked 5 times a month</span>
             <span className="num text-ink-muted" aria-hidden>Day {day}, pass {pass} of 5</span>
           </div>
           <div className="mt-3 flex items-center gap-4" aria-hidden>
@@ -191,8 +191,8 @@ export function CommandCentre() {
       </div>
 
       <figcaption className="mt-5 text-sm text-ink-muted">
-        Each Daroga covers 20% of assigned assets daily, and the SI checks and approves 20% of those reports daily. That gives 100%
-        coverage 5 times a month.
+        Field supervisors check a few assets every day and their officers approve the reports, so every litter bin, toilet and beat
+        in the ward is covered 5 times a month.
       </figcaption>
     </figure>
   );

@@ -99,7 +99,7 @@ export default async function Services() {
   return (
     <>
       <PageHero
-        title="What we do, in plain words"
+        title="Our services: attendance, inspections and dashboards"
         lead="We make phone apps and dashboards that show the people in charge what is really happening on the ground: who came to work, what was cleaned, and what was checked. Every number comes with a photo, a time and a place."
       >
         <nav aria-label="Choose who you are" className="flex flex-wrap gap-3">

@@ -34,12 +34,12 @@ export const seedProducts: ProductInput[] = [
       "Field supervisors and sector in-charges",
     ],
     modules: [
-      { title: "Matrix Track", description: "Facial attendance for the field workforce." },
-      { title: "Swachh Parvv", description: "Civic sanitation audit with geo-tagged photos and hygiene scoring." },
-      { title: "Task Force", description: "Collection and vehicle monitoring." },
-      { title: "MRF and processing", description: "Monitoring for material recovery and processing." },
-      { title: "Survekshan", description: "Surveys and ranking." },
-      { title: "Command dashboard", description: "Ward scorecards and a Commissioner View." },
+      { title: "Staff attendance", description: "Matrix Track: facial attendance for the field workforce." },
+      { title: "Cleanliness checks", description: "Swachh Parvv: civic sanitation audit with geo-tagged photos and hygiene scoring." },
+      { title: "Garbage collection", description: "Task Force: collection and vehicle monitoring." },
+      { title: "Waste processing", description: "MRF: monitoring for material recovery and processing." },
+      { title: "City surveys", description: "Survekshan: surveys and ranking." },
+      { title: "One dashboard", description: "Ward scorecards and a Commissioner View." },
     ],
     features: [
       "Live GIS asset map",

@@ -6,7 +6,7 @@ import { Magnetic } from "@/components/Magnetic";
 import { PageHero } from "@/components/PageHero";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
-import { Spot } from "@/components/Spot";
+import { Spot, hueOf, tint } from "@/components/Spot";
 import { getProducts, getSettings, isExternal, productHref } from "@/lib/api";
 
 export const metadata: Metadata = {
@@ -149,14 +149,17 @@ export default async function Services() {
               <ol className="space-y-4 lg:col-span-7">
                 {part.pairs.map((p, i) => (
                   <li key={p.ask}>
-                    <Reveal className="tile grid gap-4 p-6 sm:grid-cols-2 sm:gap-6" delay={i * 0.05}>
-                      <div>
-                        <p className="text-sm text-ink-muted">You ask</p>
-                        <p className="mt-2 text-lg font-semibold leading-snug">{p.ask}</p>
-                      </div>
-                      <div>
-                        <p className="text-sm text-ink-muted">You see</p>
-                        <p className="mt-2 text-lg leading-snug">{p.see}</p>
+                    <Reveal delay={i * 0.05}>
+                      {/* Section hue tint, so the Q&A cards belong to their section instead of sitting grey. */}
+                      <div className="grid gap-4 rounded-card border p-6 sm:grid-cols-2 sm:gap-6" style={{ background: tint(hueOf(n)), borderColor: `rgb(${hueOf(n)} / 0.35)` }}>
+                        <div>
+                          <p className="text-sm text-ink-muted">You ask</p>
+                          <p className="mt-2 text-lg font-semibold leading-snug">{p.ask}</p>
+                        </div>
+                        <div>
+                          <p className="text-sm text-ink-muted">You see</p>
+                          <p className="mt-2 text-lg leading-snug">{p.see}</p>
+                        </div>
                       </div>
                     </Reveal>
                   </li>

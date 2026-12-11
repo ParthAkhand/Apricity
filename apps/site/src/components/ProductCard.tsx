@@ -4,15 +4,15 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Product } from "@apricity/shared";
-import { HUES, fill } from "./Spot";
+import { fill, hueOf } from "./Spot";
 
 
 type Props = { product: Product; href: string; external: boolean; wide?: boolean };
 
 /** 4. Fully clickable spotlight card: pointer glow + up to 6deg tilt. External products open in a new tab. */
 export function ProductCard({ product: p, href, external, wide }: Props) {
-  // Hue by product order, so products added to the seed data cycle the list.
-  const hue = HUES[(Math.max(p.order, 1) - 1) % HUES.length];
+  // Each product keeps one hue everywhere, chosen by its seed order.
+  const bg = fill(hueOf(Math.max(p.order, 1) - 1));
   const [lit, setLit] = useState(false);
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
@@ -76,9 +76,9 @@ export function ProductCard({ product: p, href, external, wide }: Props) {
   return (
     <motion.div data-motion className="h-full" style={{ rotateX, rotateY, transformPerspective: 1000 }}>
       {external ? (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={cls} style={{ background: fill(hue) }} {...handlers}>{body}</a>
+        <a href={href} target="_blank" rel="noopener noreferrer" className={cls} style={{ background: bg }} {...handlers}>{body}</a>
       ) : (
-        <Link href={href} className={cls} style={{ background: fill(hue) }} {...handlers}>{body}</Link>
+        <Link href={href} className={cls} style={{ background: bg }} {...handlers}>{body}</Link>
       )}
     </motion.div>
   );

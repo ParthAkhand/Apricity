@@ -22,7 +22,6 @@ export default async function Contact({ searchParams }: Props) {
       <section aria-label="Contact" className="container-site grid gap-10 pb-24 lg:grid-cols-12 lg:pb-32">
         <Reveal className="lg:col-span-8">
           <div id="lead-form" className="relative scroll-mt-24 overflow-hidden rounded-spot border border-hairline bg-surface-1 p-6 sm:p-10">
-            <span aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 60% at 100% 0%, rgb(106 76 245 / 0.45), transparent 70%)" }} />
             <div className="relative">
               <h2 className="display-md mb-8">Your details</h2>
               <LeadForm products={opts} source="contact-page" defaultProduct={preset} />
